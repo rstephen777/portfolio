@@ -18,12 +18,12 @@ body::before {
     linear-gradient(90deg, rgb(236 235 231 / 0.09) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: center top;
-  mask-image: radial-gradient(ellipse 75% 75% at center, rgb(0 0 0 / 0.08) 25%, rgb(0 0 0 / 0.4) 65%, #000 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at center, rgb(0 0 0 / 0.5) 25%, rgb(0 0 0 / 0.7) 65%, #000 100%);
 }
 body::after {
   background:
     url("/grain.svg"),
-    radial-gradient(ellipse 70% 70% at center, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.35) 55%, transparent 100%);
+    radial-gradient(ellipse 70% 70% at center, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.18) 55%, transparent 100%);
 }
 
 img { display: block; max-width: 100%; }
