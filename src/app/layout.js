@@ -1,27 +1,19 @@
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Anton, Lora } from "next/font/google";
 import "./globals.css";
+import { name, role } from "./content";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-});
+const anton = Anton({ variable: "--font-display", weight: "400", subsets: ["latin"] });
+const lora = Lora({ variable: "--font-body", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio",
+  title: `${name}, ${role.toLowerCase()}`,
+  description: `Portfolio of ${name}, a ${role.toLowerCase()}.`,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${dmSans.variable} ${playfairDisplay.variable}`}>
-        {children}
-      </body>
+    <html lang="en" className={`${anton.variable} ${lora.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
