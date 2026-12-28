@@ -3,7 +3,7 @@ import Desk from "./desk";
 import Footer from "./footer";
 import Nav from "./nav";
 import Polaroid from "./polaroid";
-import { role, hero, projects, about } from "./content";
+import { role, hero, stack, projects, about } from "./content";
 
 export default function Home() {
   return (
@@ -30,6 +30,18 @@ export default function Home() {
           <Desk />
         </section>
 
+        <section className="stack">
+          <h2>{stack.heading}</h2>
+          <ul>
+            {stack.tools.map(({ name, logo }) => (
+              <li key={name}>
+                <img src={logo} alt="" />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="work" className="work">
           <h2>Selected work</h2>
           {projects.map((project) => (
@@ -51,8 +63,8 @@ export default function Home() {
           </div>
           <div className="reel">
             <div className="reel-track">
-              {[0, 1].map((copy) => (
-                <div className="reel-set" key={copy} aria-hidden={copy === 1}>
+              {[0, 1, 2, 3].map((copy) => (
+                <div className="reel-set" key={copy} aria-hidden={copy > 0}>
                   {about.reel.map((picture) => (
                     <Polaroid key={picture.src} {...picture} />
                   ))}

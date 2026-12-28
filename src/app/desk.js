@@ -71,9 +71,15 @@ export default function Desk() {
             <Polaroid {...hero.portrait} />
             <div className="flip-back">
               <div>
-                <Pin />
-                <strong>{hero.place.town}</strong>
-                <span>{hero.place.state}</span>
+                <strong>{hero.bio.name}</strong>
+                <dl>
+                  {hero.bio.facts.map(({ emoji, label, value }) => (
+                    <div key={label}>
+                      <dt><span role="img" aria-label={label}>{emoji}</span></dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           </div>

@@ -5,11 +5,19 @@ export const name = "Reuben Stephen";
 export const role = "Product designer";
 
 export const hero = {
-  heading: ["A problem solver with ", "an ", "aesthetic", " sense."], // the third part sits in the pill
+  heading: ["A problem solver with ", "an ", "aesthetic", " sense."], // the third part is the italic word
   intro: "I’m Reuben, a product designer who watches closely and designs quietly.",
   // The things you can drag around
   portrait: { src: "/images/portrait.jpg", note: "Reuben Stephen", alt: "Reuben Stephen in glasses and a dark jacket, with green hills behind" },
-  place: { town: "Rishikesh", state: "Uttarakhand" }, // on the back of the photo
+  // On the back of the photo
+  bio: {
+    name: "Reuben Stephen",
+    facts: [
+      { emoji: "🎂", label: "Age", value: "24 years" },
+      { emoji: "💻", label: "Work", value: "NoScrubs, Bangalore" },
+      { emoji: "📍", label: "From", value: "Moradabad, Uttar Pradesh" },
+    ],
+  },
   badge: { word: "hi!", ring: "PRODUCT DESIGNER" },
   note: { title: "How I work", lines: ["I observe deeply.", "I design quietly.", "I overthink regularly."] },
   blackhole: { src: "/images/gargantua.png", note: "inside gargantua", back: ["My fav movie", "Guessed it?"] },
@@ -23,11 +31,25 @@ export const hero = {
   },
 };
 
+// Logos live in public/images/stack
+export const stack = {
+  heading: "My tech stack",
+  tools: [
+    { name: "Figma", logo: "/images/stack/figma.svg" },
+    { name: "Framer", logo: "/images/stack/framer.svg" },
+    { name: "Notion", logo: "/images/stack/notion.svg" },
+    { name: "Claude", logo: "/images/stack/claude.svg" },
+    { name: "Codex", logo: "/images/stack/codex.svg" },
+    { name: "GitHub", logo: "/images/stack/github.svg" },
+  ],
+};
+
 // Placeholder projects. Replace with real ones; set href to each case study.
 export const projects = [
   { title: "Project one", summary: "The problem, your role and what changed, in one line.", year: "Year", image: "/images/work-1.svg", href: "#work" },
   { title: "Project two", summary: "The problem, your role and what changed, in one line.", year: "Year", image: "/images/work-2.svg", href: "#work" },
   { title: "Project three", summary: "The problem, your role and what changed, in one line.", year: "Year", image: "/images/work-3.svg", href: "#work" },
+  { title: "Project four", summary: "The problem, your role and what changed, in one line.", year: "Year", image: "/images/work-4.svg", href: "#work" },
 ];
 
 export const about = {
