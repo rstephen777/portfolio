@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
+import Footer from "./footer";
 import Nav from "./nav";
-import { role, hero, projects, about, contact } from "./content";
+import { role, hero, projects, about } from "./content";
 
 function Polaroid({ src, note, className = "" }) {
   return (
@@ -70,17 +71,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="contact" className="credits">
-        <h2>{contact.heading}</h2>
-        <ul>
-          {contact.links.map((link) => (
-            <li key={link.label}>
-              <span>{link.label}</span>
-              <a href={link.href}>{link.value}</a>
-            </li>
-          ))}
-        </ul>
-      </footer>
+      <Footer />
     </>
   );
 }

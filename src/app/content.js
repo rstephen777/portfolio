@@ -36,13 +36,16 @@ export const about = {
   ],
 };
 
-// Replace the placeholder links with your own.
+// Replace the placeholder email and links with your own.
 export const contact = {
-  heading: "Get in touch",
+  question: "Got a problem worth overthinking?",
+  shout: ["Let’s", "talk"], // the giant words; keep them short
+  button: "Write to me",
+  note: "Tell me what you’re making, or what’s getting in the way. I’ll bring the questions.",
+  email: "you@example.com",
   links: [
-    { label: "Email", value: "Write to me", href: "mailto:you@example.com" },
-    { label: "LinkedIn", value: "Connect", href: "https://www.linkedin.com/" },
-    { label: "GitHub", value: "rstephen777", href: "https://github.com/rstephen777" },
-    { label: "Resume", value: "Read it", href: "#contact" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "GitHub", href: "https://github.com/rstephen777" },
+    { label: "Resume", href: "#contact" },
   ],
 };
