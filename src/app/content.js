@@ -5,7 +5,7 @@ export const name = "Reuben Stephen";
 export const role = "Product designer";
 
 export const hero = {
-  heading: ["A problem solver with ", "an ", "aesthetic", " sense."], // the third part is the italic word
+  heading: ["A problem solver with", "an", "aesthetic", "sense."], // the third part is the italic word
   intro: "I’m Reuben, a product designer who watches closely and designs quietly.",
   // The things you can drag around
   portrait: {

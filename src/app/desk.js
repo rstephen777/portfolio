@@ -32,7 +32,6 @@ export default function Desk() {
   const pickUp = (event) => {
     const item = event.target.closest(".item");
     if (!item || event.button !== 0) return;
-    hideHint();
     const [x = 0, y = 0] = item.style.translate.split(" ").map((v) => parseFloat(v) || 0);
     const box = item.getBoundingClientRect();
     const room = desk.current.closest(".hero").getBoundingClientRect();
@@ -63,6 +62,7 @@ export default function Desk() {
   // There is no hover on a touch screen, so a tap flips a card or shows the games.
   const letGo = (event) => {
     const d = drag.current;
+    if (d) hideHint(); // not on a cancelled touch, which is only the page scrolling past
     const moved = d && Math.hypot(event.clientX - d.startX, event.clientY - d.startY) > 6;
     if (d && !moved && event.pointerType !== "mouse") d.item.classList.toggle("is-open");
     drop();

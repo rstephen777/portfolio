@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Fragment } from "react";
 import Desk from "./desk";
 import Footer from "./footer";
 import Nav from "./nav";
@@ -6,6 +7,16 @@ import Reel from "./reel";
 import SmoothScroll from "./smooth-scroll";
 import Statement from "./statement";
 import { role, hero, intro, stack, projects, about } from "./content";
+
+// The headline arrives word by word when the page loads.
+const Words = ({ text, from = 0 }) =>
+  text.split(" ").map((word, i) => (
+    <Fragment key={i}>
+      <span className="word" style={{ "--i": from + i }}>
+        {word}
+      </span>{" "}
+    </Fragment>
+  ));
 
 export default function Home() {
   return (
@@ -19,12 +30,14 @@ export default function Home() {
         <section className="hero">
           <div className="hero-copy">
             <h1>
-              {hero.heading[0]}
+              <Words text={hero.heading[0]} />
               <span className="keep">
-                {hero.heading[1]}
-                <em>{hero.heading[2]}</em>
-              </span>
-              {hero.heading[3]}
+                <Words text={hero.heading[1]} from={4} />
+                <em className="word" style={{ "--i": 5 }}>
+                  {hero.heading[2]}
+                </em>
+              </span>{" "}
+              <Words text={hero.heading[3]} from={6} />
             </h1>
             <p>{hero.intro}</p>
             <div className="hero-actions">
