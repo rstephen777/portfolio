@@ -1,5 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
 import { Fragment } from "react";
+import Peek from "./peek";
 
 function Piece({ text, look, card, i }) {
   return (
@@ -8,17 +8,7 @@ function Piece({ text, look, card, i }) {
       style={{ "--i": i }}
       aria-hidden={look === "emoji" || undefined}
     >
-      {card ? (
-        <button type="button" className="peek" aria-describedby="peek-card">
-          {text}
-          <span id="peek-card" className="peek-card" role="tooltip">
-            <img src={card.logo} alt="" width="40" height="40" />
-            {card.name}
-          </span>
-        </button>
-      ) : (
-        text
-      )}
+      {card ? <Peek text={text} card={card} /> : text}
     </span>
   );
 }

@@ -9,7 +9,7 @@ const cinzel = Cinzel({ variable: "--font-film", subsets: ["latin"] });
 const silkscreen = Silkscreen({ variable: "--font-pixel", weight: "400", subsets: ["latin"] });
 
 export const metadata = {
-  title: `${name}, ${role.toLowerCase()}`,
+  title: `Reuben | ${role}`,
   description: `Portfolio of ${name}, a ${role.toLowerCase()}.`,
 };
 

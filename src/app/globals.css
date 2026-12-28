@@ -297,7 +297,7 @@ h2 {
 }
 .hero-copy p {
   max-width: 36ch;
-  margin-top: 28px;
+  margin-top: 14px;
   font-size: clamp(1.1rem, 1.5vw, 1.35rem);
 }
 .hero-actions {
@@ -944,6 +944,7 @@ h2 {
 /* Each word lights up in turn as the paragraph scrolls up the screen.
    Browsers without scroll timelines, and people who prefer less motion, simply see the full text. */
 .intro {
+  overflow-x: clip; /* the closed card may reach past the edge */
   max-width: 1200px;
   margin: 0 auto;
   padding: clamp(96px, 16vw, 200px) var(--gutter) clamp(64px, 10vw, 120px);
@@ -996,23 +997,25 @@ h2 {
 }
 .peek-card {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 12px);
   left: 0;
   display: flex;
-  width: max-content;
   align-items: center;
-  gap: 12px;
-  padding: 10px 20px 10px 10px;
-  color: #101011;
-  background: var(--ink);
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100vw - 36px);
+  padding: 14px 20px 14px 14px;
+  color: #17171a;
+  background: linear-gradient(#fff, #f3f3f2);
+  border: 1px solid #dededc;
   border-radius: 16px;
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
   font:
-    400 clamp(22px, 2.4vw, 34px)/1 var(--font-display),
-    Impact,
-    sans-serif;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+    400 15px/1.35 var(--font-body),
+    Georgia,
+    serif;
+  letter-spacing: 0;
+  text-align: left;
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
@@ -1025,8 +1028,24 @@ h2 {
     visibility 0.2s;
 }
 .peek-card img {
-  width: 1.7em;
-  height: 1.7em;
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.peek-card > span,
+.peek-card > span > * {
+  display: block;
+}
+.peek-card strong {
+  margin-bottom: 4px;
+  font:
+    400 22px/1 var(--font-display),
+    Impact,
+    sans-serif;
+}
+.peek-card small {
+  font-size: 13px;
+  color: #6b6b70;
 }
 .peek:hover .peek-card,
 .peek:focus .peek-card {

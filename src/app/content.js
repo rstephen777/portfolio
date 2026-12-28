@@ -6,7 +6,8 @@ export const role = "Product designer";
 
 export const hero = {
   heading: ["A problem solver with", "an", "aesthetic", "sense."], // the third part is the italic word
-  intro: "I’m Reuben, a product designer who watches closely and designs quietly.",
+  intro:
+    "I’m Reuben, and I design customer experiences. I also ask too many questions, so your users don’t have to.",
   // The things you can drag around
   portrait: {
     src: "/images/portrait.jpg",
@@ -40,19 +41,27 @@ export const hero = {
 // The lines after the hero, which light up piece by piece on scroll. The About text works the same way.
 // Plain text is a string; a styled piece is { text, look }, where look is
 // "marker" (highlighter), "heavy" (headline font), "accent" (lime italic) or "emoji".
-// A piece with a card shows that logo and name on hover, tap or keyboard focus.
+// A piece with a card shows that company, role and dates on hover, tap or keyboard focus.
 export const intro = [
   { text: "Self-taught", look: "marker" },
   "product designer.",
   { text: "2+ years", look: "heavy" },
   "in, right now working at a",
-  { text: "startup,", look: "accent", card: { name: "NoScrubs", logo: "/images/noscrubs.svg" } },
+  {
+    text: "startup,",
+    look: "accent",
+    card: {
+      name: "NoScrubs",
+      logo: "/images/noscrubs.svg",
+      role: "Product designer & product manager",
+      dates: "July 2024 – Present",
+    },
+  },
   "designing stuff",
   { text: "🎨", look: "emoji" },
   "and",
   { text: "solving", look: "heavy" },
-  "problems",
-  { text: "🧩", look: "emoji" },
+  "problems!",
 ];
 
 // Logos live in public/images/stack
@@ -116,7 +125,7 @@ export const about = {
     "trekker",
     { text: "⛰️", look: "emoji" },
     "and",
-    { text: "5 different things", look: "heavy" },
+    { text: "5 other things", look: "heavy" },
     "at the same time.",
   ],
   note: "That’s the short version. The photos can tell you the rest.",
