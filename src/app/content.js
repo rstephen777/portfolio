@@ -5,9 +5,15 @@ export const name = "Reuben Stephen";
 export const role = "Product designer";
 
 export const hero = {
-  heading: "Design, thought through",
-  line: "I’m Reuben, a product designer who observes closely and designs quietly.",
-  pictures: ["/images/float-1.svg", "/images/float-2.svg", "/images/float-3.svg", "/images/float-4.svg", "/images/float-5.svg"],
+  heading: ["A problem solver with an ", "aesthetic", " sense."], // the middle word is highlighted
+  lines: ["I observe deeply.", "I design quietly.", "I overthink regularly."],
+  pictures: [
+    { src: "/images/float-1.svg", note: "Your note here" },
+    { src: "/images/float-2.svg", note: "Your note here" },
+    { src: "/images/float-3.svg", note: "Your note here" },
+    { src: "/images/float-4.svg", note: "Your note here" },
+    { src: "/images/float-5.svg", note: "Your note here" },
+  ],
 };
 
 // Placeholder projects. Replace with real ones; set href to each case study.
@@ -20,7 +26,14 @@ export const projects = [
 export const about = {
   heading: "More about me",
   text: "I like to watch how people actually use things before I change them. Then I keep what helps and cut what doesn’t.",
-  reel: ["/images/reel-1.svg", "/images/reel-2.svg", "/images/reel-3.svg", "/images/reel-4.svg", "/images/reel-5.svg", "/images/reel-6.svg"],
+  reel: [
+    { src: "/images/reel-1.svg", note: "Your note here" },
+    { src: "/images/reel-2.svg", note: "Your note here" },
+    { src: "/images/reel-3.svg", note: "Your note here" },
+    { src: "/images/reel-4.svg", note: "Your note here" },
+    { src: "/images/reel-5.svg", note: "Your note here" },
+    { src: "/images/reel-6.svg", note: "Your note here" },
+  ],
 };
 
 // Replace the placeholder links with your own.

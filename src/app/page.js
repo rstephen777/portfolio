@@ -1,6 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
 import { name, role, hero, projects, about, contact } from "./content";
 
+function Polaroid({ src, note, className = "" }) {
+  return (
+    <figure className={`polaroid ${className}`}>
+      <img src={src} alt="" />
+      <figcaption>{note}</figcaption>
+    </figure>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -15,14 +24,22 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
-          <div className="floats" aria-hidden="true">
-            {hero.pictures.map((src, i) => (
-              <img key={src} src={src} alt="" className={`float float-${i + 1}`} />
+          <div className="floats">
+            {hero.pictures.map((picture, i) => (
+              <Polaroid key={picture.src} {...picture} className={`float float-${i + 1}`} />
             ))}
           </div>
           <div className="hero-copy">
-            <h1>{hero.heading}</h1>
-            <p>{hero.line}</p>
+            <h1>
+              {hero.heading[0]}
+              <em>{hero.heading[1]}</em>
+              {hero.heading[2]}
+            </h1>
+            <div className="hero-lines">
+              {hero.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -48,9 +65,9 @@ export default function Home() {
           <div className="reel">
             <div className="reel-track">
               {[0, 1].map((copy) => (
-                <div className="reel-set" key={copy} aria-hidden="true">
-                  {about.reel.map((src) => (
-                    <img key={src} src={src} alt="" />
+                <div className="reel-set" key={copy} aria-hidden={copy === 1}>
+                  {about.reel.map((picture) => (
+                    <Polaroid key={picture.src} {...picture} />
                   ))}
                 </div>
               ))}
