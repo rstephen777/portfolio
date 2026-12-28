@@ -1,16 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
+import Desk from "./desk";
 import Footer from "./footer";
 import Nav from "./nav";
+import Polaroid from "./polaroid";
 import { role, hero, projects, about } from "./content";
-
-function Polaroid({ src, note, className = "" }) {
-  return (
-    <figure className={`polaroid ${className}`}>
-      <img src={src} alt="" />
-      <figcaption>{note}</figcaption>
-    </figure>
-  );
-}
 
 export default function Home() {
   return (
@@ -19,23 +12,22 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
-          <div className="floats">
-            {hero.pictures.map((picture, i) => (
-              <Polaroid key={picture.src} {...picture} className={`float float-${i + 1}`} />
-            ))}
-          </div>
           <div className="hero-copy">
             <h1>
               {hero.heading[0]}
-              <em>{hero.heading[1]}</em>
-              {hero.heading[2]}
+              <span className="keep">
+                {hero.heading[1]}
+                <em>{hero.heading[2]}</em>
+              </span>
+              {hero.heading[3]}
             </h1>
-            <div className="hero-lines">
-              {hero.lines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
+            <p>{hero.intro}</p>
+            <div className="hero-actions">
+              <a href="#work" className="button button-solid">See my work</a>
+              <a href="#contact" className="button">Get in touch</a>
             </div>
           </div>
+          <Desk />
         </section>
 
         <section id="work" className="work">

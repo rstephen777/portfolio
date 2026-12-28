@@ -5,15 +5,22 @@ export const name = "Reuben Stephen";
 export const role = "Product designer";
 
 export const hero = {
-  heading: ["A problem solver with an ", "aesthetic", " sense."], // the middle word is highlighted
-  lines: ["I observe deeply.", "I design quietly.", "I overthink regularly."],
-  pictures: [
-    { src: "/images/float-1.svg", note: "Your note here" },
-    { src: "/images/float-2.svg", note: "Your note here" },
-    { src: "/images/float-3.svg", note: "Your note here" },
-    { src: "/images/float-4.svg", note: "Your note here" },
-    { src: "/images/float-5.svg", note: "Your note here" },
-  ],
+  heading: ["A problem solver with ", "an ", "aesthetic", " sense."], // the third part sits in the pill
+  intro: "I’m Reuben, a product designer who watches closely and designs quietly.",
+  // The things you can drag around
+  portrait: { src: "/images/portrait.jpg", note: "Reuben Stephen", alt: "Reuben Stephen in glasses and a dark jacket, with green hills behind" },
+  place: { town: "Rishikesh", state: "Uttarakhand" }, // on the back of the photo
+  badge: { word: "hi!", ring: "PRODUCT DESIGNER" },
+  note: { title: "How I work", lines: ["I observe deeply.", "I design quietly.", "I overthink regularly."] },
+  blackhole: { src: "/images/gargantua.png", note: "inside gargantua", back: ["My fav movie", "Guessed it?"] },
+  gameNights: {
+    lines: ["Available for", "game nights"],
+    games: [
+      { name: "Valorant", icon: "valorant" },
+      { name: "Chess", icon: "chess" },
+      { name: "FIFA", icon: "football" },
+    ],
+  },
 };
 
 // Placeholder projects. Replace with real ones; set href to each case study.
