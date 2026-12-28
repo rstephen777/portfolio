@@ -1,4 +1,5 @@
 import { name, contact } from "./content";
+import { socialIcons } from "./icons";
 
 function Arrow() {
   return (
@@ -37,11 +38,16 @@ export default function Footer() {
       <div className="footer-row">
         <p className="footer-note">{contact.note}</p>
         <ul className="footer-links">
-          {contact.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
+          {contact.links.map(({ label, icon, href }) => {
+            const SocialIcon = socialIcons[icon];
+            return (
+              <li key={label}>
+                <a href={href} aria-label={label} title={label}>
+                  <SocialIcon />
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

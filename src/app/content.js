@@ -37,7 +37,7 @@ export const hero = {
   },
 };
 
-// The lines after the hero, which light up piece by piece on scroll.
+// The lines after the hero, which light up piece by piece on scroll. The About text works the same way.
 // Plain text is a string; a styled piece is { text, look }, where look is
 // "marker" (highlighter), "heavy" (headline font), "accent" (lime italic) or "emoji".
 // A piece with a card shows that logo and name on hover, tap or keyboard focus.
@@ -102,7 +102,24 @@ export const projects = [
 
 export const about = {
   heading: "More about me",
-  text: "Full-time product designer. Part-time pianist, cinephile, wannabe hybrid athlete, trekker, and 5 different things at the same time. That’s the short version. The photos can tell you the rest.",
+  text: [
+    { text: "Full-time", look: "heavy" },
+    "product designer.",
+    { text: "Part-time", look: "marker" },
+    "pianist",
+    { text: "🎹", look: "emoji" },
+    "cinephile",
+    { text: "🍿", look: "emoji" },
+    "wannabe",
+    { text: "hybrid athlete", look: "accent" },
+    { text: "🏃", look: "emoji" },
+    "trekker",
+    { text: "⛰️", look: "emoji" },
+    "and",
+    { text: "5 different things", look: "heavy" },
+    "at the same time.",
+  ],
+  note: "That’s the short version. The photos can tell you the rest.",
   reel: [
     {
       src: "/images/reel-1.jpg",
@@ -170,7 +187,7 @@ export const contact = {
   note: "Or just hit me up on",
   email: "reubenstephen777@gmail.com",
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/reubenstephen777" },
-    { label: "Instagram", href: "https://www.instagram.com/_enigma.jpeg_/" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/reubenstephen777" },
+    { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/_enigma.jpeg_/" },
   ],
 };

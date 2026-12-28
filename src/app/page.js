@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Desk from "./desk";
 import Footer from "./footer";
-import Intro from "./intro";
 import Nav from "./nav";
 import Reel from "./reel";
 import SmoothScroll from "./smooth-scroll";
-import { role, hero, stack, projects, about } from "./content";
+import Statement from "./statement";
+import { role, hero, intro, stack, projects, about } from "./content";
 
 export default function Home() {
   return (
@@ -41,7 +41,9 @@ export default function Home() {
 
         <div className="ruler" aria-hidden="true" />
 
-        <Intro />
+        <section className="intro" aria-label="Introduction">
+          <Statement text={intro} />
+        </section>
 
         <section id="work" className="work">
           <h2>Selected work</h2>
@@ -74,7 +76,8 @@ export default function Home() {
         <section id="about" className="about">
           <div className="about-copy">
             <h2>{about.heading}</h2>
-            <p>{about.text}</p>
+            <Statement text={about.text} />
+            <p className="about-note">{about.note}</p>
           </div>
           <Reel pictures={about.reel} label="Photos from my life" />
         </section>

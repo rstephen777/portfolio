@@ -1,4 +1,4 @@
-// Small icons for the hero. All use the current text colour.
+// Small icons. All use the current text colour.
 const Icon = ({ children, ...props }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
     {children}
@@ -96,5 +96,22 @@ const Football = () => (
     <path d="M12 7.600V4.200M16.200 10.600l3.300-1M14.600 15.500l2 2.800M9.400 15.500l-2 2.800M7.800 10.600l-3.300-1M8.900 2.500 12 4.200l3.100-1.700M21.900 10.200l-2.400-.6-1.200-3.800M18.800 19.500l-2.200-1.200-3 2.200M5.200 19.500l2.200-1.200 3 2.200M2.100 10.200l2.400-.6 1.200-3.800" />
   </Icon>
 );
+
+const LinkedIn = () => (
+  <Icon>
+    <circle cx="5.2" cy="5" r="2.2" />
+    <path d="M3.3 9h3.8v11.500H3.300ZM9.500 9h3.600v1.600c.6-1.100 1.900-1.900 3.600-1.900 3.300 0 4.300 2.100 4.300 5.100v6.700h-3.800v-6c0-1.600-.4-2.700-1.800-2.700-1.500 0-2.100 1.100-2.100 2.700v6H9.500Z" />
+  </Icon>
+);
+
+const Instagram = () => (
+  <Icon fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="3" y="3" width="18" height="18" rx="5.2" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.2" cy="6.800" r="1.250" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+export const socialIcons = { linkedin: LinkedIn, instagram: Instagram };
 
 export const gameIcons = { valorant: Valorant, chess: Chess, football: Football };

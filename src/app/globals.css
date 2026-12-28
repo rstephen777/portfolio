@@ -895,35 +895,35 @@ h2 {
   margin: 0 auto;
   padding: clamp(96px, 16vw, 200px) var(--gutter) clamp(64px, 10vw, 120px);
 }
-.intro p {
+.statement {
   max-width: 17em;
   font-size: clamp(2.1rem, 5.4vw, 4.4rem);
   line-height: 1.34;
   letter-spacing: -0.02em;
 }
-.intro-marker,
-.intro-heavy {
+.piece-marker,
+.piece-heavy {
   display: inline-block;
   font-family: var(--font-display), Impact, sans-serif;
   letter-spacing: 0;
   line-height: 1.1;
   white-space: nowrap;
 }
-.intro-marker {
+.piece-marker {
   padding: 0.04em 0.24em 0.1em;
   color: #101011;
   background: var(--accent);
   border-radius: 0.1em;
   rotate: -2.5deg;
 }
-.intro-accent {
+.piece-accent {
   color: var(--accent);
   font-style: italic;
 }
-.intro-pair {
+.piece-pair {
   white-space: nowrap;
 }
-.intro-piece:has(.peek) {
+.piece:has(.peek) {
   position: relative;
   z-index: 1;
 }
@@ -982,7 +982,7 @@ h2 {
   translate: 0 0;
   rotate: -3deg;
 }
-.intro-emoji {
+.piece-emoji {
   display: inline-block;
   font-size: 0.82em;
   line-height: 1;
@@ -990,16 +990,16 @@ h2 {
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .intro p {
-      view-timeline: --intro;
+    .statement {
+      view-timeline: --statement;
     }
-    .intro-piece {
+    .piece {
       --from: calc(16% + 34% * var(--i) / var(--count));
       animation: light-up linear both;
-      animation-timeline: --intro;
+      animation-timeline: --statement;
       animation-range: cover var(--from) cover calc(var(--from) + 5%);
     }
-    .intro-piece.intro-emoji {
+    .piece.piece-emoji {
       animation-name: pop;
     }
   }
@@ -1075,7 +1075,11 @@ h2 {
   margin: 0 auto 56px;
   padding: 0 var(--gutter);
 }
-.about-copy p {
+.about .statement {
+  margin-top: 28px;
+  font-size: clamp(1.8rem, 4vw, 3.25rem);
+}
+.about-note {
   max-width: 32em;
   margin-top: 22px;
   font-size: clamp(1.25rem, 2vw, 1.65rem);
@@ -1088,7 +1092,7 @@ h2 {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     main h2,
-    .about-copy p,
+    .about-note,
     .project,
     .stack li img {
       animation: settle linear both;
@@ -1274,15 +1278,15 @@ h2 {
 
 .footer-row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 12px 16px;
+  gap: clamp(10px, 4vw, 16px);
   padding: 26px var(--gutter);
   border-block: 1px solid var(--line);
 }
 .footer-note {
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 4.7vw, 1.15rem);
+  white-space: nowrap;
 }
 
 .footer-base {
@@ -1301,14 +1305,20 @@ h2 {
   list-style: none;
 }
 .footer-links a {
-  display: block;
-  padding: 5px 16px 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--ink);
   border-radius: 999px;
   transition:
     background-color 0.2s,
     border-color 0.2s,
     color 0.2s;
+}
+.footer-links svg {
+  width: 20px;
+  height: 20px;
 }
 .footer-links a:hover {
   color: #0a0a0b;
