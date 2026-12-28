@@ -5,8 +5,8 @@ export const name = "Reuben Stephen";
 export const role = "Product designer";
 
 export const hero = {
-  heading: "Every screen is a scene",
-  line: "I’m Reuben, a product designer who watches closely and designs with intent.",
+  heading: "Design, thought through",
+  line: "I’m Reuben, a product designer who observes closely and designs quietly.",
   pictures: ["/images/float-1.svg", "/images/float-2.svg", "/images/float-3.svg", "/images/float-4.svg", "/images/float-5.svg"],
 };
 
@@ -18,14 +18,14 @@ export const projects = [
 ];
 
 export const about = {
-  heading: "Behind the scenes",
-  text: "I love cinema across many genres. A good film shows you where to look, gives a moment room to breathe and never wastes a cut. I want the things I design to do the same.",
+  heading: "More about me",
+  text: "I like to watch how people actually use things before I change them. Then I keep what helps and cut what doesn’t.",
   reel: ["/images/reel-1.svg", "/images/reel-2.svg", "/images/reel-3.svg", "/images/reel-4.svg", "/images/reel-5.svg", "/images/reel-6.svg"],
 };
 
 // Replace the placeholder links with your own.
 export const contact = {
-  heading: "Roll credits",
+  heading: "Get in touch",
   links: [
     { label: "Email", value: "Write to me", href: "mailto:you@example.com" },
     { label: "LinkedIn", value: "Connect", href: "https://www.linkedin.com/" },

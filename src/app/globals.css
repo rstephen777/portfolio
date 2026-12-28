@@ -1,35 +1,37 @@
 :root {
-  --house: #0e0b0f;
-  --screen: #eae4d8;
-  --beam: #f2c879;
-  --velvet: #4a1824;
-  --dim: #a79fab;
+  --ground: #101011;
+  --ink: #ecebe7;
+  --accent: #deff38;
+  --dim: #a3a29e;
   --gutter: clamp(20px, 5vw, 64px);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--house); }
-body { color: var(--screen); font-family: var(--font-body), Georgia, serif; line-height: 1.65; overflow-x: clip; }
+html { scroll-behavior: smooth; background: var(--ground); }
+body { color: var(--ink); font-family: var(--font-body), Georgia, serif; line-height: 1.65; overflow-x: clip; }
 
-/* The fixed background picture. Replace public/background.svg to change it. */
+/* Fixed background: paper grain over a fine grid that fades toward the edges. */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--house) url("/background.svg") center bottom / cover no-repeat;
+  background-image:
+    linear-gradient(rgb(236 235 231 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(236 235 231 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, rgb(0 0 0 / 0.35) 100%);
 }
+body::after { background: url("/grain.svg"); }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid var(--beam); outline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 h1, h2, .project-title { font-family: var(--font-display), Impact, sans-serif; font-weight: 400; line-height: 1.02; }
 h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 
 .bar { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px var(--gutter); }
 .bar-name { font-style: italic; font-size: 1.125rem; }
 .bar nav { display: flex; gap: 28px; color: var(--dim); }
-.bar nav a:hover { color: var(--beam); }
+.bar nav a:hover { color: var(--accent); }
 
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gutter); }
 .hero-copy { position: relative; z-index: 2; text-align: center; }
@@ -48,8 +50,8 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .work { max-width: 1180px; margin: 0 auto; padding: 96px var(--gutter); display: grid; gap: 80px; }
 .work h2 { margin-bottom: -32px; }
 .project { display: block; }
-.project img { width: 100%; aspect-ratio: 2.39; object-fit: cover; border: 1px solid rgb(234 228 216 / 0.18); transition: border-color 0.25s; }
-.project:hover img, .project:focus-visible img { border-color: var(--beam); }
+.project img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgb(234 228 216 / 0.18); transition: border-color 0.25s; }
+.project:hover img, .project:focus-visible img { border-color: var(--accent); }
 .project-text { display: grid; grid-template-columns: 1fr auto; gap: 4px 32px; padding-top: 18px; }
 .project-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .project-summary { grid-column: 1; max-width: 56ch; }
@@ -59,23 +61,20 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .about-copy { max-width: 1180px; margin: 0 auto 48px; padding: 0 var(--gutter); }
 .about-copy p { max-width: 60ch; margin-top: 18px; font-size: 1.15rem; }
 
-/* Rolling film strip */
-.reel { overflow: hidden; background: #050405; padding: 30px 0; position: relative; }
-.reel::before, .reel::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, transparent 0 10px, rgb(234 228 216 / 0.7) 10px 26px, transparent 26px 36px); }
-.reel::before { top: 9px; }
-.reel::after { bottom: 9px; }
+/* Rolling carousel */
+.reel { overflow: hidden; }
 .reel-track { display: flex; width: max-content; animation: roll 40s linear infinite; }
 .reel:hover .reel-track { animation-play-state: paused; }
 .reel-set { display: flex; gap: 12px; padding-right: 12px; }
 .reel-set img { width: clamp(220px, 26vw, 360px); aspect-ratio: 3 / 2; object-fit: cover; }
 @keyframes roll { to { transform: translateX(-50%); } }
 
-.credits { padding: 96px var(--gutter) 72px; text-align: center; background: linear-gradient(transparent, var(--house) 70%); }
+.credits { padding: 96px var(--gutter) 72px; text-align: center; background: transparent; }
 .credits ul { list-style: none; margin: 40px auto 0; max-width: 560px; display: grid; gap: 14px; }
 .credits li { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .credits li span { text-align: right; color: var(--dim); font-style: italic; }
 .credits li a { text-align: left; justify-self: start; font-size: 1.15rem; }
-.credits li a:hover { color: var(--beam); }
+.credits li a:hover { color: var(--accent); }
 
 @media (max-width: 760px) {
   .hero { padding-block: 240px; }
