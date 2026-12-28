@@ -169,7 +169,7 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 
 /* Rolling carousel: the photos overlap, and the one you point at comes to the front. */
 .reel { overflow: hidden; }
-.reel-track { display: flex; width: max-content; animation: reel 60s linear infinite; }
+.reel-track { display: flex; width: max-content; animation: reel 72s linear infinite; }
 .reel:hover .reel-track { animation-play-state: paused; }
 .reel-set { display: flex; align-items: center; padding: 40px 0 56px; }
 .reel-set .polaroid { --w: clamp(200px, 20vw, 280px); flex: none; width: var(--w); margin-right: calc(var(--w) * -0.16); rotate: -4deg; transition: scale 0.3s cubic-bezier(0.2, 1.4, 0.4, 1), rotate 0.3s; }
