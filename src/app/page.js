@@ -1,13 +1,18 @@
 /* eslint-disable @next/next/no-img-element */
 import Desk from "./desk";
 import Footer from "./footer";
+import Intro from "./intro";
 import Nav from "./nav";
-import Polaroid from "./polaroid";
+import Reel from "./reel";
+import SmoothScroll from "./smooth-scroll";
 import { role, hero, stack, projects, about } from "./content";
 
 export default function Home() {
   return (
     <>
+      <div className="side-ruler" aria-hidden="true" />
+      <div className="side-marker" aria-hidden="true" />
+      <SmoothScroll />
       <Nav />
 
       <main id="top">
@@ -23,11 +28,35 @@ export default function Home() {
             </h1>
             <p>{hero.intro}</p>
             <div className="hero-actions">
-              <a href="#work" className="button button-solid">See my work</a>
-              <a href="#contact" className="button">Get in touch</a>
+              <a href="#work" className="button button-solid">
+                See my work
+              </a>
+              <a href="#contact" className="button">
+                Get in touch
+              </a>
             </div>
           </div>
           <Desk />
+        </section>
+
+        <div className="ruler" aria-hidden="true" />
+
+        <Intro />
+
+        <section id="work" className="work">
+          <h2>Selected work</h2>
+          {projects.map((project) => (
+            <a key={project.title} href={project.href} className="project">
+              <img src={project.image} alt="" />
+              <span className="project-text">
+                <span className="project-title">{project.title}</span>
+                <span className="project-summary">{project.summary}</span>
+                <span className="project-meta">
+                  {role}, {project.year}
+                </span>
+              </span>
+            </a>
+          ))}
         </section>
 
         <section className="stack">
@@ -42,36 +71,12 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="work" className="work">
-          <h2>Selected work</h2>
-          {projects.map((project) => (
-            <a key={project.title} href={project.href} className="project">
-              <img src={project.image} alt="" />
-              <span className="project-text">
-                <span className="project-title">{project.title}</span>
-                <span className="project-summary">{project.summary}</span>
-                <span className="project-meta">{role}, {project.year}</span>
-              </span>
-            </a>
-          ))}
-        </section>
-
         <section id="about" className="about">
           <div className="about-copy">
             <h2>{about.heading}</h2>
             <p>{about.text}</p>
           </div>
-          <div className="reel">
-            <div className="reel-track">
-              {[0, 1, 2, 3].map((copy) => (
-                <div className="reel-set" key={copy} aria-hidden={copy > 0}>
-                  {about.reel.map((picture) => (
-                    <Polaroid key={picture.src} {...picture} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
+          <Reel pictures={about.reel} label="Photos from my life" />
         </section>
       </main>
 

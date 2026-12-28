@@ -21,7 +21,9 @@ export default function Footer() {
           {contact.shout.map((word) => (
             <span className="shout-word" key={word} aria-hidden="true">
               {[...word].map((letter, i) => (
-                <span className="shout-letter" key={i}>{letter}</span>
+                <span className="shout-letter" key={i}>
+                  {letter}
+                </span>
               ))}
             </span>
           ))}
@@ -34,25 +36,20 @@ export default function Footer() {
 
       <div className="footer-row">
         <p className="footer-note">{contact.note}</p>
-        <a href={mail} className="ticker" aria-label={`Email ${contact.email}`}>
-          <span className="ticker-track" aria-hidden="true">
-            {Array.from({ length: 8 }, (_, i) => (
-              <span key={i}>{contact.email}</span>
-            ))}
-          </span>
-        </a>
-      </div>
-
-      <div className="footer-base">
-        <span className="footer-name">{name}</span>
-        <ul>
+        <ul className="footer-links">
           {contact.links.map((link) => (
             <li key={link.label}>
               <a href={link.href}>{link.label}</a>
             </li>
           ))}
         </ul>
-        <a href="#top" className="footer-top">Back to top</a>
+      </div>
+
+      <div className="footer-base">
+        <span className="footer-name">{name}</span>
+        <a href="#top" className="footer-top">
+          Back to top
+        </a>
       </div>
     </footer>
   );

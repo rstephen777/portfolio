@@ -1,20 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { name } from "./content";
 import { Avatar } from "./icons";
 
+const sections = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+
 // Wide screens: a full-width bar that shrinks to a centred pill once you scroll,
 // where an animated cartoon face takes the place of the name.
-// Phones: the links sit in a bar fixed to the bottom of the screen.
+// Phones: always the small pill, fixed to the bottom of the screen.
+// A small highlight slides behind the link of the section you are in.
 export default function Nav() {
+  const nav = useRef(null);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 40);
+    const update = () => {
+      setScrolled(window.scrollY > 40);
+
+      // You are in the last section whose top has passed the middle of the screen.
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? sections.at(-1).id
+        : sections.findLast(
+            ({ id }) => document.getElementById(id).getBoundingClientRect().top <= window.innerHeight / 2,
+          )?.id;
+      setActive(current ?? "");
+
+      // Above the first section the highlight waits, hidden, behind the first link.
+      const link = nav.current.querySelector(`a[href="#${current ?? sections[0].id}"]`);
+      nav.current.style.setProperty("--x", `${link.offsetLeft}px`);
+      nav.current.style.setProperty("--w", `${link.offsetWidth}px`);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (
@@ -23,10 +52,12 @@ export default function Nav() {
         <span>{name}</span>
         <Avatar />
       </a>
-      <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <nav aria-label="Main" ref={nav} className={active ? "has-active" : undefined}>
+        {sections.map(({ id, label }) => (
+          <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+            {label}
+          </a>
+        ))}
       </nav>
     </header>
   );

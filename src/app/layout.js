@@ -15,7 +15,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${anton.variable} ${lora.variable} ${silkscreen.variable} ${caveat.variable} ${cinzel.variable}`}>
+    <html
+      lang="en"
+      className={`${anton.variable} ${lora.variable} ${silkscreen.variable} ${caveat.variable} ${cinzel.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
