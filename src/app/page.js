@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { name, role, hero, projects, about, contact } from "./content";
+import Nav from "./nav";
+import { role, hero, projects, about, contact } from "./content";
 
 function Polaroid({ src, note, className = "" }) {
   return (
@@ -13,14 +14,7 @@ function Polaroid({ src, note, className = "" }) {
 export default function Home() {
   return (
     <>
-      <header className="bar">
-        <a href="#top" className="bar-name">{name}</a>
-        <nav aria-label="Main">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="top">
         <section className="hero">
