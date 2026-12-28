@@ -8,7 +8,7 @@ export const hero = {
   heading: ["A problem solver with ", "an ", "aesthetic", " sense."], // the third part is the italic word
   intro: "I’m Reuben, a product designer who watches closely and designs quietly.",
   // The things you can drag around
-  portrait: { src: "/images/portrait.jpg", note: "Reuben Stephen", alt: "Reuben Stephen in glasses and a dark jacket, with green hills behind" },
+  portrait: { src: "/images/portrait.jpg", note: "Reuben Stephen", alt: "Reuben smiling on a stone bench under a tree" },
   // On the back of the photo
   bio: {
     name: "Reuben Stephen",
@@ -56,12 +56,15 @@ export const about = {
   heading: "More about me",
   text: "I like to watch how people actually use things before I change them. Then I keep what helps and cut what doesn’t.",
   reel: [
-    { src: "/images/reel-1.svg", note: "Your note here" },
-    { src: "/images/reel-2.svg", note: "Your note here" },
-    { src: "/images/reel-3.svg", note: "Your note here" },
-    { src: "/images/reel-4.svg", note: "Your note here" },
-    { src: "/images/reel-5.svg", note: "Your note here" },
-    { src: "/images/reel-6.svg", note: "Your note here" },
+    { src: "/images/reel-1.jpg", note: "Climbed it. Mentioned it ever since.", alt: "Reuben at the Kumaraparvatha summit cairn" },
+    { src: "/images/reel-2.jpg", note: "Unpaid cricket expert.", alt: "Selfie with a friend in a packed cricket stadium" },
+    { src: "/images/reel-3.jpg", note: "A meeting with zero action items.", alt: "Dogs resting together on a park lawn" },
+    { src: "/images/reel-4.jpg", note: "Ran 21.1 km for a piece of metal.", alt: "HRX half marathon finisher medal" },
+    { src: "/images/reel-5.jpg", note: "Client approved the head pats.", alt: "Reuben petting a dog on a hilltop beside a bicycle" },
+    { src: "/images/reel-6.jpg", note: "The shirt has to remind me.", alt: "Reuben on a bench in a forest, wearing a shirt that says Breathe" },
+    { src: "/images/reel-7.jpg", note: "Looking for the Wi-Fi.", alt: "Low-angle shot of Reuben looking up near temple ruins in Hampi" },
+    { src: "/images/reel-8.jpg", note: "Still younger than my to-do list.", alt: "Reuben leaning in a carved stone doorway in Hampi" },
+    { src: "/images/reel-9.jpg", note: "Yes, I stopped to take this. Obviously.", alt: "Pink and orange sunset over a lake" },
   ],
 };
 
