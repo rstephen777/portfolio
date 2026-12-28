@@ -38,7 +38,7 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .bar nav { display: flex; gap: 28px; color: var(--dim); }
 .bar nav a:hover { color: var(--accent); }
 
-.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gutter); }
+.hero { position: relative; isolation: isolate; min-height: 640px; min-height: max(640px, 100svh); display: grid; place-items: center; padding: 96px var(--gutter); }
 .hero-copy { position: relative; z-index: 2; text-align: center; }
 .hero h1 { font-size: clamp(2.75rem, 6.4vw, 6rem); max-width: 13ch; margin: 0 auto 24px; text-wrap: balance; }
 .hero h1 em { color: var(--accent); }
@@ -48,7 +48,7 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .polaroid figcaption { padding: 10px 4px 14px; text-align: center; font-style: italic; font-size: clamp(0.72rem, 1.1vw, 0.98rem); line-height: 1.35; }
 
-.floats { position: absolute; inset: 0; max-width: 1500px; margin: 0 auto; pointer-events: none; }
+.floats { position: absolute; z-index: -1; inset: 0; max-width: 1500px; margin: 0 auto; pointer-events: none; }
 .float { position: absolute; animation: drift 9s ease-in-out infinite alternate; }
 .float-1 { width: 13%; left: 7%; top: 14%; rotate: -7deg; }
 .float-2 { width: 14%; right: 7%; top: 12%; rotate: 6deg; animation-delay: -3s; }
@@ -127,13 +127,15 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
 @keyframes stretch { from { transform: scaleY(0.35); } to { transform: none; } }
 
 @media (max-width: 760px) {
-  .hero { padding-block: 250px 290px; }
+  .hero { padding-block: 280px 290px; }
   .bar, .bar.is-pill { position: absolute; top: 0; left: 0; translate: none; width: 100%; justify-content: center; padding: 22px 20px; background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; }
   .bar nav { position: fixed; z-index: 10; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); justify-content: space-around; padding: 13px 16px; color: var(--ink); background: rgb(24 24 25 / 0.9); border: 1px solid rgb(236 235 231 / 0.16); border-radius: 999px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.5); backdrop-filter: blur(12px); }
-  .float-1 { width: 34%; left: 6%; top: 80px; }
-  .float-2 { width: 34%; right: 6%; top: 96px; }
-  .float-3 { width: 33%; left: 8%; bottom: 100px; }
-  .float-4 { width: 31%; right: 8%; bottom: 92px; }
+  /* Capped so the photos never grow into the heading. */
+  .floats .float { width: min(32%, 128px); }
+  .float-1 { left: 7%; top: 76px; }
+  .float-2 { right: 7%; top: 88px; }
+  .float-3 { left: 8%; bottom: 100px; }
+  .float-4 { right: 8%; bottom: 92px; }
   .float-5 { display: none; }
   .project img { aspect-ratio: 16 / 10; }
   .project-text { grid-template-columns: 1fr; }
@@ -145,6 +147,16 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
   .ticker { border-left: 0; border-top: 1px solid var(--line); }
   .footer-base { grid-template-columns: 1fr; justify-items: center; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .footer-top { justify-self: center; }
+}
+
+/* Keep the hero lines clear of the side photos. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero-lines { max-width: 21rem; }
+}
+
+/* Short windows and sideways phones have no room under the text. */
+@media (max-height: 760px) {
+  .float-5 { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
