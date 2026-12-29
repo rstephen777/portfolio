@@ -58,19 +58,32 @@ export default function Home() {
           <Statement text={intro} />
         </section>
 
-        <section id="work" className="work">
+        {/* On phones the cards stack up. A mark sits where each card starts, so the card before it
+            knows when it is being covered; see "stacked cards" in globals.css. */}
+        <section
+          id="work"
+          className="work"
+          style={{ timelineScope: projects.map((_, i) => `--card-${i}`).join(", ") }}
+        >
           <h2>Selected work</h2>
-          {projects.map((project) => (
-            <a key={project.title} href={project.href} className="project">
-              <img src={project.image} alt="" />
-              <span className="project-text">
-                <span className="project-title">{project.title}</span>
-                <span className="project-summary">{project.summary}</span>
-                <span className="project-meta">
-                  {role}, {project.year}
+          {projects.map((project, i) => (
+            <Fragment key={project.title}>
+              <i className="project-mark" style={{ viewTimelineName: `--card-${i}` }} aria-hidden="true" />
+              <a
+                href={project.href}
+                className="project"
+                style={{ "--i": i, "--above": projects.length - 1 - i, "--next": `--card-${i + 1}` }}
+              >
+                <img src={project.image} alt="" />
+                <span className="project-text">
+                  <span className="project-title">{project.title}</span>
+                  <span className="project-summary">{project.summary}</span>
+                  <span className="project-meta">
+                    {role}, {project.year}
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            </Fragment>
           ))}
         </section>
 

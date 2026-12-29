@@ -41,7 +41,7 @@ export const hero = {
 // The lines after the hero, which light up piece by piece on scroll. The About text works the same way.
 // Plain text is a string; a styled piece is { text, look }, where look is
 // "marker" (highlighter), "heavy" (headline font), "accent" (lime italic) or "emoji".
-// A piece with a card shows that company, role and dates on hover, tap or keyboard focus.
+// A piece with a card shows that company, role and timeline on hover, tap or keyboard focus.
 export const intro = [
   { text: "Self-taught", look: "marker" },
   "product designer.",
@@ -53,8 +53,12 @@ export const intro = [
     card: {
       name: "NoScrubs",
       logo: "/images/noscrubs.svg",
-      role: "Product designer & product manager",
-      dates: "July 2024 – Present",
+      role: "Product designer",
+      // Newest first
+      timeline: [
+        { stage: "Full-time", dates: "July 2025 – Present" },
+        { stage: "Intern", dates: "July 2024 – July 2025" },
+      ],
     },
   },
   "designing stuff",
@@ -66,7 +70,7 @@ export const intro = [
 
 // Logos live in public/images/stack
 export const stack = {
-  heading: "My tech stack",
+  heading: "My toolkit",
   tools: [
     { name: "Figma", logo: "/images/stack/figma.svg" },
     { name: "Framer", logo: "/images/stack/framer.svg" },

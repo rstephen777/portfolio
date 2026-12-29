@@ -38,7 +38,13 @@ export default function Peek({ text, card }) {
         <span>
           <strong>{card.name}</strong>
           <span>{card.role}</span>
-          <small>{card.dates}</small>
+          <span className="peek-timeline">
+            {card.timeline.map(({ stage, dates }) => (
+              <span key={stage}>
+                {stage} <small>{dates}</small>
+              </span>
+            ))}
+          </span>
         </span>
       </span>
     </button>

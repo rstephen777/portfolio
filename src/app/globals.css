@@ -4,7 +4,7 @@
   --accent: #deff38;
   --dim: #a3a29e;
   --line: rgb(236 235 231 / 0.22);
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: clamp(24px, 5vw, 64px);
 }
 
 *,
@@ -952,7 +952,7 @@ h2 {
 .statement {
   max-width: 17em;
   font-size: clamp(2.1rem, 5.4vw, 4.4rem);
-  line-height: 1.34;
+  line-height: 1.46;
   letter-spacing: -0.02em;
 }
 .piece-marker,
@@ -1000,11 +1000,11 @@ h2 {
   bottom: calc(100% + 12px);
   left: 0;
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 12px;
   width: max-content;
   max-width: calc(100vw - 36px);
-  padding: 14px 20px 14px 14px;
+  padding: 14px 18px 14px 14px;
   color: #17171a;
   background: linear-gradient(#fff, #f3f3f2);
   border: 1px solid #dededc;
@@ -1046,6 +1046,47 @@ h2 {
 .peek-card small {
   font-size: 13px;
   color: #6b6b70;
+}
+/* Dots joined by a line; the current stage is filled */
+.peek-timeline {
+  margin-top: 12px;
+}
+.peek-timeline > span {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 12px;
+  padding-left: 20px;
+  white-space: nowrap;
+}
+.peek-timeline > span + span {
+  margin-top: 8px;
+}
+.peek-timeline > span::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #b4b4b8;
+  border-radius: 50%;
+  background: #fff;
+}
+.peek-timeline > span:first-child::before {
+  border-color: #17171a;
+  background: #17171a;
+}
+.peek-timeline > span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: -12px;
+  left: 4px;
+  width: 1px;
+  background: #c9c9cc;
 }
 .peek:hover .peek-card,
 .peek:focus .peek-card {
@@ -1106,6 +1147,9 @@ h2 {
 .work h2 {
   grid-column: 1 / -1;
   margin-bottom: -8px;
+}
+.project-mark {
+  display: none;
 }
 .project img {
   width: 100%;
@@ -1613,6 +1657,61 @@ h2 {
   }
   .hero h1 {
     font-size: 11vw;
+  }
+}
+
+/* Stacked cards: on an upright phone each project stops near the top and the next one slides over it,
+   leaving a strip of every earlier card in view. Without scroll timelines they stack but don't fade. */
+@media (max-width: 760px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .work {
+    --strip: 16px;
+    display: block;
+    padding-bottom: 32px;
+  }
+  .work::after {
+    content: "";
+    display: block;
+    height: 72px; /* holds the finished stack for a moment */
+  }
+  .work h2 {
+    margin-bottom: 32px;
+  }
+  .project-mark {
+    display: block;
+  }
+  .work .project {
+    position: sticky;
+    top: calc(20px + var(--i) * var(--strip));
+    display: block;
+    /* The extra margin lets go of the whole stack at once */
+    margin-bottom: calc(28px + var(--above) * var(--strip));
+    padding: 10px 10px 18px;
+    background: #242428;
+    border: 1px solid rgb(236 235 231 / 0.32);
+    border-radius: 18px;
+    box-shadow: 0 -3px 10px rgb(0 0 0 / 0.3);
+    transform-origin: 50% 0;
+    animation: none;
+  }
+  .project img {
+    display: block;
+    border-radius: 10px;
+  }
+  .project-text {
+    padding: 14px 6px 0;
+  }
+  @supports (animation-timeline: view()) {
+    .work .project:not(:last-of-type) {
+      animation: tuck linear both;
+      animation-timeline: var(--next);
+      animation-range: cover 45% cover 95%;
+    }
+  }
+}
+@keyframes tuck {
+  to {
+    scale: calc(1 - 0.03 * var(--above));
+    filter: brightness(0.5);
   }
 }
 
