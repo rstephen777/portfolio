@@ -110,6 +110,12 @@ const Chess = () => (
   </Icon>
 );
 
+export const Pawn = () => (
+  <Icon>
+    <path d="M12 2a4.500 4.500 0 0 1 2.900 7.900h1.600v2h-2.300c.2 3 1.500 5 4.300 6.600V22h-13v-3.500c2.800-1.600 4.100-3.600 4.300-6.600H7.500v-2h1.600A4.500 4.500 0 0 1 12 2Z" />
+  </Icon>
+);
+
 const Football = () => (
   <Icon fill="none" stroke="currentColor" strokeWidth="1.500" strokeLinejoin="round" strokeLinecap="round">
     <circle cx="12" cy="12" r="10.200" />

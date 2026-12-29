@@ -1078,8 +1078,10 @@ h2 {
   position: relative;
   z-index: 1;
 }
-.piece:has(.peek:hover, .peek:focus-within) {
+/* An open card is always fully lit, even when its word is still waiting to light up */
+.statement .piece:has(.is-open) {
   z-index: 2;
+  animation: none;
 }
 .peek {
   position: relative;
@@ -1129,9 +1131,7 @@ h2 {
   padding: 12px 0 0;
   transform-origin: 20% 0;
 }
-.peek:hover .peek-card,
-.peek:focus-within .peek-card,
-.piece-pair:hover .peek-card {
+.peek.is-open .peek-card {
   visibility: visible;
   opacity: 1;
   translate: 0 0;
@@ -1310,6 +1310,116 @@ h2 {
 .bib a {
   margin-bottom: 14px;
 }
+/* Two small player cards in a loose pile; the one you point at comes to the front */
+.players {
+  display: grid;
+  width: 236px;
+}
+.players > span {
+  position: relative;
+}
+.players > span:hover {
+  z-index: 1;
+}
+/* Valorant: navy and red, with corners sliced off */
+.valorant {
+  filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.5));
+}
+.valorant-face {
+  position: relative;
+  display: block;
+  padding: 12px 16px 18px;
+  color: #ece8e1;
+  background:
+    linear-gradient(102deg, transparent 79.7%, #ff4655 80%) no-repeat,
+    linear-gradient(#ff4655, #ff4655) 0 0 / 4px 100% no-repeat,
+    repeating-linear-gradient(102deg, rgb(236 232 225 / 0.05) 0 1px, transparent 1px 9px),
+    #0f1923;
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
+}
+.valorant strong {
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.valorant strong span {
+  font-size: 15px;
+  color: #a9b2b8;
+}
+.valorant small {
+  display: block;
+  margin-top: 5px;
+  color: #ff6b77;
+  font:
+    400 13px/1.2 var(--font-display),
+    Impact,
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.valorant-logo {
+  position: absolute;
+  top: 19px;
+  right: 8px;
+  width: 30px;
+  color: #0f1923;
+}
+.valorant-logo svg {
+  display: block;
+}
+/* Chess.com: warm charcoal, a pawn on its green board, and its green button */
+.chess {
+  display: block;
+  margin: -8px 0 0 12px;
+  padding: 12px 12px 15px;
+  color: #fff;
+  background: #312e2b;
+  border-radius: 9px;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.5);
+  font-family: system-ui, sans-serif;
+  rotate: 5deg;
+}
+.chess-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chess-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: conic-gradient(#739552 25%, #ebecd0 0 50%, #739552 0 75%, #ebecd0 0);
+  border-radius: 4px;
+}
+.chess-avatar svg {
+  width: 32px;
+  overflow: visible;
+  stroke: #45423f;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.chess strong {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.chess small {
+  display: block;
+  color: #b9b7b4;
+  line-height: 1.3;
+}
+.chess a {
+  --face: linear-gradient(#8cc257, #78ab45);
+  --side: #45753c;
+  --edge: rgb(255 255 255 / 0.4);
+  --shine: rgb(255 255 255 / 0.4);
+  display: flex;
+  margin: 10px 0 0;
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+}
 .piece-emoji {
   display: inline-block;
   font-size: 0.82em;
@@ -1319,7 +1429,7 @@ h2 {
     rotate 0.25s,
     translate 0.25s;
 }
-.piece-pair:has(.peek):hover .piece-emoji {
+.piece-pair:has(.is-open) .piece-emoji {
   rotate: -10deg;
   translate: 0 -0.1em;
 }

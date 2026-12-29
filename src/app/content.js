@@ -280,6 +280,20 @@ export const about = {
     { text: "Full-time", look: "heavy" },
     "product designer.",
     { text: "Part-time", look: "marker" },
+    {
+      text: "gamer",
+      card: {
+        kind: "games",
+        valorant: { game: "Valorant", name: "SHINIGAMI", tag: "#papa", note: "Body shots only" },
+        chess: {
+          game: "Chess.com",
+          name: "daddyOP007",
+          link: "Let’s play chess",
+          href: "https://www.chess.com/member/daddyOP007",
+        },
+      },
+    },
+    { text: "🎮", look: "emoji" },
     "pianist",
     { text: "🎹", look: "emoji" },
     {
@@ -306,8 +320,6 @@ export const about = {
       },
     },
     { text: "🏃", look: "emoji" },
-    "trekker",
-    { text: "⛰️", look: "emoji" },
     "and",
     { text: "5 other things", look: "heavy" },
     "at the same time.",
