@@ -3,10 +3,11 @@ import { Fragment } from "react";
 import Desk from "./desk";
 import Footer from "./footer";
 import Nav from "./nav";
+import ProjectCard from "./project-card";
 import Reel from "./reel";
 import SmoothScroll from "./smooth-scroll";
 import Statement from "./statement";
-import { role, hero, intro, stack, projects, about } from "./content";
+import { hero, intro, stack, projects, about } from "./content";
 
 // The headline arrives word by word when the page loads.
 const Words = ({ text, from = 0 }) =>
@@ -69,20 +70,10 @@ export default function Home() {
           {projects.map((project, i) => (
             <Fragment key={project.title}>
               <i className="project-mark" style={{ viewTimelineName: `--card-${i}` }} aria-hidden="true" />
-              <a
-                href={project.href}
-                className="project"
+              <ProjectCard
+                project={project}
                 style={{ "--i": i, "--above": projects.length - 1 - i, "--next": `--card-${i + 1}` }}
-              >
-                <img src={project.image} alt="" />
-                <span className="project-text">
-                  <span className="project-title">{project.title}</span>
-                  <span className="project-summary">{project.summary}</span>
-                  <span className="project-meta">
-                    {role}, {project.year}
-                  </span>
-                </span>
-              </a>
+              />
             </Fragment>
           ))}
         </section>

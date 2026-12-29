@@ -15,6 +15,8 @@ export default function SmoothScroll() {
       // Sideways swipes belong to the photo reel.
       virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaY) >= Math.abs(deltaX),
     });
+    // Arriving on a link to a section: taking over the scrolling stops the browser's own jump to it.
+    if (location.hash) lenis.scrollTo(location.hash, { immediate: true });
     return () => lenis.destroy();
   }, []);
 

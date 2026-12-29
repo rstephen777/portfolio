@@ -17,6 +17,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${anton.variable} ${lora.variable} ${silkscreen.variable} ${caveat.variable} ${cinzel.variable}`}
     >
       <body>{children}</body>

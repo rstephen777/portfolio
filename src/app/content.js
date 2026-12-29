@@ -82,35 +82,162 @@ export const stack = {
   ],
 };
 
-// Placeholder projects. Replace with real ones; set href to each case study.
+// A project with a slug gets its own page at /projects/<slug>, filled from "page".
+// The ones without a slug are still placeholders.
 export const projects = [
   {
-    title: "Project one",
-    summary: "The problem, your role and what changed, in one line.",
-    year: "Year",
-    image: "/images/work-1.svg",
-    href: "#majdoori",
+    title: "Scrubber app",
+    slug: "scrubber-app",
+    // Swing tags in the left and right corner of the card
+    tags: [
+      ["✏️", "UX Design"],
+      ["🏢", "NoScrubs"],
+    ],
+    headline: "A guided app for laundry pros", // what the card says, as the name alone explains little
+    image: "/images/scrubber/washing-line.svg",
+    page: {
+      lead: "Laundry sounds easy, until it’s four bags, three washers and one phone in a wet hand.",
+      facts: [
+        ["Role", "End-to-end UX design"],
+        ["For", "NoScrubs laundry pros, aka", "Scrubbers"], // the third part is highlighted,
+        ["Cycle", "Pickup to payday"],
+      ],
+      drumNote: "No phones were washed in the making of this app.",
+      plot: [
+        "Scrubbers pick up, wash, dry, fold and deliver",
+        { text: "other people’s clothes.", look: "accent" },
+        "Many of them don’t love apps. So this one got a",
+        { text: "single rule:", look: "marker" },
+        "nobody should ever stand in a laundromat wondering",
+        { text: "what to tap next.", look: "heavy" },
+      ],
+      flow: {
+        heading: "One order’s very long day",
+        screens: [
+          {
+            step: "Pick up",
+            text: "The address, the gate, and whether the dog is real. (It isn’t.)",
+            src: "/images/scrubber/pickup.webp",
+            alt: "Confirm Pickup screen with the time slot, address and access notes",
+          },
+          {
+            step: "Scan",
+            text: "Every bag gets a tag, so nobody’s socks go on an adventure.",
+            src: "/images/scrubber/scan.webp",
+            alt: "Scan Bag Tags screen with the camera on a QR code",
+          },
+          {
+            step: "Weigh",
+            text: "Take a photo of the scale. The app does the reading.",
+            src: "/images/scrubber/weigh.webp",
+            alt: "Scan and weigh bags screen with the weight filled in from a photo",
+          },
+          {
+            step: "Wash",
+            text: "Three washers, three timers, zero mental maths.",
+            src: "/images/scrubber/wash.webp",
+            alt: "Washing in progress screen listing three washers",
+          },
+          {
+            step: "Dry",
+            text: "The wash screen, but warmer. Boring on purpose.",
+            src: "/images/scrubber/dry.webp",
+            alt: "Drying in progress screen listing three dryers",
+          },
+          {
+            step: "Fold",
+            text: "A photo of what “neatly” means, to end the debate.",
+            src: "/images/scrubber/fold.webp",
+            alt: "Add Bag screen with a photo of neatly folded clothes in a clear bag",
+          },
+          {
+            step: "Deliver",
+            text: "Four bags, one door, one group photo.",
+            src: "/images/scrubber/deliver.webp",
+            alt: "Delivery photos screen with four purple bags at a door",
+          },
+          {
+            step: "Get paid",
+            text: "Confetti first, then money. Priorities.",
+            src: "/images/scrubber/done.webp",
+            alt: "Order complete screen showing 30 dollars earned",
+          },
+        ],
+      },
+      demo: {
+        heading: "Go on, do some laundry",
+        text: "One clear step at a time, from pickup to payday. Run a whole order right here, no detergent needed.",
+        steps: [
+          { title: "Confirm Pickup", note: "121 Main St. Ignore the dog sign.", action: "I’m On My Way" },
+          {
+            title: "Washing in progress",
+            note: "Three washers. One is very loud.",
+            action: "Finish Washing",
+          },
+          { title: "Drying in progress", note: "Same thing, but warmer.", action: "Finish Drying" },
+          { title: "Fold and pack", note: "Fitted sheets: good luck.", action: "Finish Folding" },
+          { title: "Delivery photos", note: "Four bags, one door. Say cheese.", action: "Drop Off" },
+        ],
+        end: {
+          title: "Nice job! 🎉",
+          note: "That was a whole order, and nobody needed a manual. Payment: one imaginary dollar.",
+          action: "Wash it all again",
+        },
+      },
+      care: {
+        heading: "Care instructions",
+        rules: [
+          { icon: "tub", text: "One step per screen. Do not overload." },
+          { icon: "noBleach", text: "Do not make anyone remember things." },
+          { icon: "iron", text: "Iron out extra taps and swipes." },
+          { icon: "noDry", text: "Do not make people type what a camera can read." },
+        ],
+        made: "Made of 60% patience, 30% Figma, 10% laundry puns",
+      },
+      feedback: {
+        heading: "Then came the spin cycle",
+        text: "Design, test, get told it’s confusing, fix it, repeat. Quick rounds, lots of opinions, all of them sorted like laundry.",
+        baskets: [
+          {
+            label: "Straight in the wash",
+            notes: ["Too many taps!", "Why so much swiping?", "Wait, what do I do now?"],
+          },
+          {
+            label: "Lovingly ignored",
+            notes: ["Let’s add 5 more instructions", "Can it pop more?", "Just one more popup?"],
+          },
+        ],
+        receipt: {
+          shop: "Dev Patience Co.",
+          rows: [
+            ["One tiny change", "a sigh"],
+            ["One “last” change", "a long sigh"],
+            ["Move it 2px left", "silence"],
+            ["Actually, move it back", "camera off"],
+          ],
+          total: ["Total", "a better app"],
+          note: "Sorry, devs. No refunds.",
+        },
+      },
+      closing: [
+        "The role was end-to-end UX design. The real job was making laundry day",
+        { text: "so clear", look: "accent" },
+        "that the app never needs",
+        { text: "explaining.", look: "marker" },
+      ],
+    },
   },
   {
     title: "Project two",
-    summary: "The problem, your role and what changed, in one line.",
-    year: "Year",
     image: "/images/work-2.svg",
-    href: "#majdoori",
   },
   {
     title: "Project three",
-    summary: "The problem, your role and what changed, in one line.",
-    year: "Year",
     image: "/images/work-3.svg",
-    href: "#majdoori",
   },
   {
     title: "Project four",
-    summary: "The problem, your role and what changed, in one line.",
-    year: "Year",
     image: "/images/work-4.svg",
-    href: "#majdoori",
   },
 ];
 
