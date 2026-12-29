@@ -39,14 +39,8 @@ function openWindow(event) {
   );
 }
 
-const CardLink = ({ href, children, ownWindow }) => (
-  <a
-    className="key key-small"
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    onClick={ownWindow ? openWindow : undefined}
-  >
+const CardLink = ({ href, children }) => (
+  <a className="key key-small" href={href} target="_blank" rel="noopener noreferrer" onClick={openWindow}>
     {children}
     <ArrowOut />
   </a>
@@ -103,9 +97,7 @@ function Games({ valorant, chess }) {
             <small>{chess.game}</small>
           </span>
         </span>
-        <CardLink href={chess.href} ownWindow>
-          {chess.link}
-        </CardLink>
+        <CardLink href={chess.href}>{chess.link}</CardLink>
       </span>
     </span>
   );
