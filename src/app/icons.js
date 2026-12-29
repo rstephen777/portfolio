@@ -25,8 +25,15 @@ export const Hand = () => (
 );
 
 export const Arrow = () => (
-  <svg viewBox="0 0 24 24" className="project-arrow" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="key key-lime project-arrow" aria-hidden="true">
     <path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" strokeWidth="2.4" />
+  </svg>
+);
+
+// The same arrow without the key around it, for links to other sites
+export const ArrowOut = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" strokeWidth="3.2" />
   </svg>
 );
 
@@ -56,6 +63,14 @@ export const PointUp = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
     />
+  </svg>
+);
+
+// An envelope for the hero button; a letter rises out of it on hover
+export const Envelope = () => (
+  <svg viewBox="0 0 24 24" className="envelope" aria-hidden="true">
+    <path className="envelope-letter" d="M6.500 9h11v9h-11ZM9 12h6" />
+    <path d="M3 8.500 12 15l9-6.500V20H3Z" />
   </svg>
 );
 

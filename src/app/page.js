@@ -2,6 +2,7 @@
 import { Fragment } from "react";
 import Desk from "./desk";
 import Footer from "./footer";
+import { Envelope } from "./icons";
 import Nav from "./nav";
 import ProjectCard from "./project-card";
 import Reel from "./reel";
@@ -42,10 +43,11 @@ export default function Home() {
             </h1>
             <p>{hero.intro}</p>
             <div className="hero-actions">
-              <a href="#majdoori" className="button button-solid">
+              <a href="#majdoori" className="key key-lime button">
                 See my work
               </a>
-              <a href="#sampark" className="button">
+              <a href="#sampark" className="key button">
+                <Envelope />
                 Get in touch
               </a>
             </div>

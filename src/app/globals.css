@@ -128,7 +128,85 @@ h2 {
   font-size: clamp(2.25rem, 5vw, 3.75rem);
 }
 
+/* Everything you can press is a key, like on a keyboard: it rises when you reach for it and sinks when
+   pressed. Dark by default; .key-lime is for the main action. --rest is how far a key stands up. */
+.key,
 .bar {
+  --rest: 5px;
+  --depth: var(--rest);
+  --face: linear-gradient(#4b4b53, #3d3d44);
+  --side: #28282d;
+  --edge: rgb(255 255 255 / 0.22);
+  --shine: rgb(255 255 255 / 0.14);
+  --key-shadow:
+    inset 0 1.5px 0 var(--edge), 0 var(--depth) 0 var(--side),
+    0 calc(var(--depth) + 7px) 16px rgb(0 0 0 / 0.5);
+}
+.key {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: var(--face);
+  border-radius: 14px;
+  font:
+    400 1rem/1 var(--font-display),
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: var(--key-shadow);
+  translate: 0 calc(var(--rest) - var(--depth));
+  transition:
+    translate 0.18s,
+    box-shadow 0.18s;
+}
+.key-lime {
+  --face: linear-gradient(#e9ff6e, #d3f22b);
+  --side: #8ea30f;
+  --edge: rgb(255 255 255 / 0.75);
+  --shine: rgb(255 255 255 / 0.85);
+  color: #101011;
+}
+.key-small {
+  --rest: 3px;
+  height: 34px;
+  padding: 1px 13px 0;
+  border-radius: 10px;
+}
+.key:hover,
+:is(.project[href], .shout-button):is(:hover, :focus-visible) .key {
+  --depth: calc(var(--rest) + 2px);
+}
+.key:active,
+:is(.project[href], .shout-button):active .key {
+  --depth: 1px;
+}
+/* The shine that runs across, behind the words */
+.key::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, var(--shine), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .key:is(:hover, :focus-visible)::after,
+  .shout-button:is(:hover, :focus-visible) .key::after {
+    transform: translateX(260%) skewX(-20deg);
+    transition: transform 0.7s ease-out;
+  }
+}
+
+/* The bar itself is one long, darker key */
+.bar {
+  --side: #0b0b0c;
+  --edge: rgb(255 255 255 / 0.16);
   position: fixed;
   z-index: 10;
   top: 14px;
@@ -141,21 +219,29 @@ h2 {
   gap: 24px;
   padding: 12px 20px;
   white-space: nowrap;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 16px;
   transition:
     width 0.4s ease,
-    background-color 0.3s,
-    border-color 0.3s,
     box-shadow 0.3s;
+}
+/* Its face is a layer of its own, so it can fade in */
+.bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#2b2b30, #212125);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bar.is-pill::before {
+  opacity: 1;
 }
 .bar.is-pill {
   width: 296px;
   padding: 7px 24px 7px 8px;
-  background: rgb(24 24 25 / 0.82);
-  border-color: rgb(236 235 231 / 0.16);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
-  backdrop-filter: blur(12px);
+  box-shadow: var(--key-shadow);
 }
 .bar-name {
   position: relative;
@@ -173,7 +259,7 @@ h2 {
   top: 0;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 10px;
   opacity: 0;
   scale: 0.6;
   transition:
@@ -251,9 +337,12 @@ h2 {
   top: 50%;
   width: calc(var(--w, 0px) + 24px);
   height: 32px;
-  margin-top: -16px;
-  background: rgb(236 235 231 / 0.16);
-  border-radius: 999px;
+  margin-top: -17px;
+  background: var(--face);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.22),
+    0 3px 0 #111113;
   opacity: 0;
   transform: translateX(var(--x, 0px));
   transition:
@@ -301,30 +390,34 @@ h2 {
   font-size: clamp(1.1rem, 1.5vw, 1.35rem);
 }
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* both as wide as the wider one */
+  width: max-content;
+  gap: 16px;
   margin-top: 28px;
 }
 .button {
-  padding: 11px 24px 12px;
-  border: 1px solid var(--dim);
-  border-radius: 999px;
-  line-height: 1.4;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    color 0.2s;
+  gap: 10px;
+  height: 52px;
+  padding: 0 20px 1px;
+  font-size: 1.4rem;
 }
-.button-solid {
-  color: #101011;
-  background: var(--ink);
-  border-color: var(--ink);
+.envelope {
+  width: 24px;
+  overflow: visible;
+  fill: #44444b; /* the face of the key, so the envelope hides the letter */
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-.button:hover {
-  color: #101011;
-  background: var(--accent);
-  border-color: var(--accent);
+@media (prefers-reduced-motion: no-preference) {
+  .envelope path {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .button:is(:hover, :focus-visible) .envelope-letter {
+    transform: translateY(-5px);
+  }
 }
 
 .word {
@@ -1051,11 +1144,18 @@ h2 {
   font-size: 13px;
 }
 .peek-card a {
-  display: inline-block;
-  padding: 6px 0;
-  color: inherit;
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
+  display: inline-flex;
+  gap: 7px;
+  margin: 4px 0 8px;
+  /* These cards are tilted. A box-shadow leaves a hairline gap under a tilted key, a drop-shadow doesn't. */
+  box-shadow: inset 0 2px 2px -1px var(--edge);
+  filter: drop-shadow(0 var(--depth) 0 var(--side)) drop-shadow(0 4px 5px rgb(0 0 0 / 0.3));
+  transition:
+    translate 0.18s,
+    filter 0.18s;
+}
+.peek-card a svg {
+  width: 11px;
 }
 .peek-card a:focus-visible {
   outline-color: currentColor;
@@ -1205,7 +1305,7 @@ h2 {
   letter-spacing: 0.02em;
 }
 .bib a {
-  margin-bottom: 4px;
+  margin-bottom: 14px;
 }
 .piece-emoji {
   display: inline-block;
@@ -1385,13 +1485,16 @@ h2 {
 .project-arrow {
   width: clamp(32px, 12cqw, 40px);
   padding: 7px;
-  color: #17171a;
-  background: var(--accent);
-  border-radius: 50%;
+  --rest: 4px;
+  flex: none;
+  border-radius: 11px;
+}
+.project-arrow path {
+  transform-origin: center;
   transition: rotate 0.25s;
 }
-.project[href]:hover .project-arrow,
-.project:focus-visible .project-arrow {
+.project[href]:hover .project-arrow path,
+.project:focus-visible .project-arrow path {
   rotate: 45deg;
 }
 
@@ -1570,37 +1673,35 @@ h2 {
   transform-origin: bottom;
   transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+/* Two keys on a dark tray, so they stay clear of the giant words behind */
 .shout-button {
   position: absolute;
   left: 50%;
-  bottom: 44px;
+  bottom: 40px;
   translate: -50% 0;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: 10px;
+  padding: 10px 10px 15px;
   background: #0a0a0b;
-  border-radius: 999px;
-  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
-  line-height: 1;
-  white-space: nowrap;
+  border-radius: 24px;
+  font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+}
+.shout-button .key {
+  height: 1.95em;
+  font-size: 1em;
 }
 .shout-button span {
-  padding: 0.55em 0.9em 0.6em;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
+  padding: 0 0.8em 1px;
 }
 .shout-button svg {
-  width: 2.2em;
-  height: 2.2em;
-  padding: 0.5em;
-  color: #0a0a0b;
-  background: var(--accent);
-  border-radius: 50%;
+  width: 1.95em;
+  padding: 0.45em;
+}
+.shout-button path {
+  transform-origin: center;
   transition: rotate 0.3s;
 }
-.shout-button:hover svg,
-.shout-button:focus-visible svg {
+.shout-button:is(:hover, :focus-visible) path {
   rotate: -45deg;
 }
 
@@ -1633,31 +1734,14 @@ h2 {
   list-style: none;
 }
 .footer-links a {
-  display: grid;
-  place-items: center;
+  --rest: 4px;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    color 0.2s;
+  border-radius: 12px;
 }
 .footer-links svg {
   width: 20px;
   height: 20px;
-}
-.footer-links a:hover {
-  color: #0a0a0b;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.footer-top {
-  color: var(--dim);
-}
-.footer-top:hover {
-  color: var(--accent);
 }
 
 @media (hover: hover) {
@@ -1692,6 +1776,15 @@ h2 {
   }
   .hero h1 {
     font-size: clamp(2.5rem, 14.5vw, 6rem);
+  }
+  /* Tight enough for both buttons to share a row */
+  .hero-actions {
+    gap: 10px;
+  }
+  .button {
+    gap: 8px;
+    font-size: 1.3rem;
+    padding-inline: 10px;
   }
   .desk {
     max-width: 440px;
@@ -1768,10 +1861,11 @@ h2 {
     width: fit-content;
     gap: 22px;
     padding: 4px 16px 4px 4px;
-    background: rgb(24 24 25 / 0.9);
-    border-color: rgb(236 235 231 / 0.16);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
-    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: var(--key-shadow);
+  }
+  .bar::before {
+    opacity: 1;
   }
   .bar-name {
     width: 34px;
@@ -1797,7 +1891,7 @@ h2 {
     margin-block: -10px;
   }
   .bar nav::before {
-    height: 34px;
+    height: 31px;
     margin-top: -17px;
   }
   .stack {
@@ -1833,10 +1927,18 @@ h2 {
     width: fit-content;
     margin: 28px auto 0;
     padding: 0;
+    background: none;
     font-size: 1.5rem;
   }
   .footer-base {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+/* The smallest phones have no room for the envelope in the button */
+@media (max-width: 350px) {
+  .button .envelope {
+    display: none;
   }
 }
 
@@ -2765,7 +2867,10 @@ h2 {
     animation: none;
   }
   .shout-letter,
-  .shout-button svg,
+  .shout-button path,
+  .project-arrow path,
+  .key,
+  .peek-card a,
   .game,
   .flip,
   .stack img,

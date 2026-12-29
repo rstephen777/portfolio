@@ -3,7 +3,7 @@ import { socialIcons } from "./icons";
 
 function Arrow() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="key key-lime" aria-hidden="true">
       <path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
     </svg>
   );
@@ -30,7 +30,7 @@ export default function Footer() {
           ))}
         </h2>
         <a href={mail} className="shout-button">
-          <span>{contact.button}</span>
+          <span className="key">{contact.button}</span>
           <Arrow />
         </a>
       </div>
@@ -42,7 +42,7 @@ export default function Footer() {
             const SocialIcon = socialIcons[icon];
             return (
               <li key={label}>
-                <a href={href} aria-label={label} title={label}>
+                <a className="key" href={href} aria-label={label} title={label}>
                   <SocialIcon />
                 </a>
               </li>
@@ -53,7 +53,7 @@ export default function Footer() {
 
       <div className="footer-base">
         <span className="footer-name">{name}</span>
-        <a href="#wassup" className="footer-top">
+        <a href="#wassup" className="key key-small">
           Back to top
         </a>
       </div>

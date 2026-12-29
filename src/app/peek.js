@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useId, useRef } from "react";
+import { ArrowOut } from "./icons";
 
 function Company({ logo, name, role, timeline }) {
   return (
@@ -22,8 +23,9 @@ function Company({ logo, name, role, timeline }) {
 }
 
 const CardLink = ({ href, children }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer">
-    {children} <span aria-hidden="true">↗</span>
+  <a className="key key-small" href={href} target="_blank" rel="noopener noreferrer">
+    {children}
+    <ArrowOut />
   </a>
 );
 
