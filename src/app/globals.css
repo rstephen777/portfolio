@@ -952,6 +952,7 @@ h2 {
 .statement {
   max-width: 17em;
   font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+  text-wrap: pretty;
   line-height: 1.46;
   letter-spacing: -0.02em;
 }
@@ -1193,7 +1194,6 @@ h2 {
 }
 .about .statement {
   margin-top: 28px;
-  font-size: clamp(1.8rem, 4vw, 3.25rem);
 }
 .about-note {
   max-width: 32em;
