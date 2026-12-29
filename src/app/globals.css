@@ -1912,7 +1912,7 @@ h2 {
   margin: 0 auto;
   padding: 78px var(--gutter) 96px;
 }
-/* The floating bar on these pages: avatar, then Work > Project | name */
+/* The floating bar on these pages: avatar, then Work > name */
 .bar.crumbs {
   justify-content: flex-start;
   width: max-content;
@@ -1939,11 +1939,6 @@ h2 {
   content: ">" / "";
   margin: 0 10px;
   color: var(--dim);
-}
-.crumbs i {
-  margin: 0 4px;
-  color: var(--accent);
-  font-style: normal;
 }
 .case section {
   margin-top: 112px;

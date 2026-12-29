@@ -14,9 +14,7 @@ export default function Crumbs({ title, slug }) {
           <li>
             <Link href={`/#${slug}`}>Work</Link>
           </li>
-          <li aria-current="page">
-            Project <i aria-hidden="true">|</i> {title}
-          </li>
+          <li aria-current="page">{title}</li>
         </ol>
       </nav>
     </header>
