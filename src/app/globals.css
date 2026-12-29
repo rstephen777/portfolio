@@ -1287,7 +1287,7 @@ h2 {
     aspect-ratio: 1 / 1.05;
   }
 }
-.project:hover,
+.project[href]:hover,
 .project:focus-visible {
   border-color: var(--accent);
 }
@@ -1353,11 +1353,11 @@ h2 {
   margin-right: 3px;
   font-style: normal;
 }
-.project:hover .project-tags > span,
+.project[href]:hover .project-tags > span,
 .project:focus-visible .project-tags > span {
   rotate: 4deg;
 }
-.project:hover .project-tags > span + span,
+.project[href]:hover .project-tags > span + span,
 .project:focus-visible .project-tags > span + span {
   rotate: -4deg;
 }
@@ -1377,7 +1377,7 @@ h2 {
   border-radius: 50%;
   transition: rotate 0.25s;
 }
-.project:hover .project-arrow,
+.project[href]:hover .project-arrow,
 .project:focus-visible .project-arrow {
   rotate: 45deg;
 }

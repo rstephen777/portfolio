@@ -83,7 +83,7 @@ export const stack = {
 };
 
 // A project with a slug gets its own page at /projects/<slug>, filled from "page".
-// The ones without a slug are still placeholders.
+// The ones without a slug are still to come: their card only shows a message and opens nothing.
 export const projects = [
   {
     title: "Scrubber app",
@@ -229,14 +229,20 @@ export const projects = [
   },
   {
     title: "Project two",
+    tags: [["🚧", "Under construction"]],
+    headline: "Coming soon. Designers always say that.",
     image: "/images/work-2.svg",
   },
   {
     title: "Project three",
+    tags: [["📐", "Coming soon-ish"]],
+    headline: "Still moving things 2px left.",
     image: "/images/work-3.svg",
   },
   {
     title: "Project four",
+    tags: [["🤞", "Coming soon, promise"]],
+    headline: "Final_final_v7 is almost ready.",
     image: "/images/work-4.svg",
   },
 ];
