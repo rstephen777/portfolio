@@ -5,9 +5,9 @@ import { name } from "./content";
 import { Avatar } from "./icons";
 
 const sections = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "majdoori", label: "Work" },
+  { id: "larping", label: "About" },
+  { id: "sampark", label: "Contact" },
 ];
 
 // Wide screens: a full-width bar that shrinks to a centred pill once you scroll,
@@ -48,7 +48,7 @@ export default function Nav() {
 
   return (
     <header className={scrolled ? "bar is-pill" : "bar"}>
-      <a href="#top" className="bar-name">
+      <a href="#wassup" className="bar-name">
         <span>{name}</span>
         <Avatar />
       </a>

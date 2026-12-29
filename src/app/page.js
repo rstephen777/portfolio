@@ -26,7 +26,7 @@ export default function Home() {
       <SmoothScroll />
       <Nav />
 
-      <main id="top">
+      <main id="wassup">
         <section className="hero">
           <div className="hero-copy">
             <h1>
@@ -41,10 +41,10 @@ export default function Home() {
             </h1>
             <p>{hero.intro}</p>
             <div className="hero-actions">
-              <a href="#work" className="button button-solid">
+              <a href="#majdoori" className="button button-solid">
                 See my work
               </a>
-              <a href="#contact" className="button">
+              <a href="#sampark" className="button">
                 Get in touch
               </a>
             </div>
@@ -61,7 +61,7 @@ export default function Home() {
         {/* On phones the cards stack up. A mark sits where each card starts, so the card before it
             knows when it is being covered; see "stacked cards" in globals.css. */}
         <section
-          id="work"
+          id="majdoori"
           className="work"
           style={{ timelineScope: projects.map((_, i) => `--card-${i}`).join(", ") }}
         >
@@ -99,7 +99,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="about" className="about">
+        <section id="larping" className="about">
           <div className="about-copy">
             <h2>{about.heading}</h2>
             <Statement text={about.text} />

@@ -13,7 +13,7 @@ export default function Footer() {
   const mail = `mailto:${contact.email}`;
 
   return (
-    <footer id="contact" className="footer">
+    <footer id="sampark" className="footer">
       <div className="ruler" aria-hidden="true" />
 
       <div className="shout">
@@ -53,7 +53,7 @@ export default function Footer() {
 
       <div className="footer-base">
         <span className="footer-name">{name}</span>
-        <a href="#top" className="footer-top">
+        <a href="#wassup" className="footer-top">
           Back to top
         </a>
       </div>

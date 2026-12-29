@@ -88,28 +88,28 @@ export const projects = [
     summary: "The problem, your role and what changed, in one line.",
     year: "Year",
     image: "/images/work-1.svg",
-    href: "#work",
+    href: "#majdoori",
   },
   {
     title: "Project two",
     summary: "The problem, your role and what changed, in one line.",
     year: "Year",
     image: "/images/work-2.svg",
-    href: "#work",
+    href: "#majdoori",
   },
   {
     title: "Project three",
     summary: "The problem, your role and what changed, in one line.",
     year: "Year",
     image: "/images/work-3.svg",
-    href: "#work",
+    href: "#majdoori",
   },
   {
     title: "Project four",
     summary: "The problem, your role and what changed, in one line.",
     year: "Year",
     image: "/images/work-4.svg",
-    href: "#work",
+    href: "#majdoori",
   },
 ];
 
