@@ -41,7 +41,7 @@ export const hero = {
 // The lines after the hero, which light up piece by piece on scroll. The About text works the same way.
 // Plain text is a string; a styled piece is { text, look }, where look is
 // "marker" (highlighter), "heavy" (headline font), "accent" (lime italic) or "emoji".
-// A piece with a card shows that company, role and timeline on hover, tap or keyboard focus.
+// A piece with a card opens it on hover, tap or keyboard focus. The kinds are "company", "ticket" and "bib".
 export const intro = [
   { text: "Self-taught", look: "marker" },
   "product designer.",
@@ -51,6 +51,7 @@ export const intro = [
     text: "startup,",
     look: "accent",
     card: {
+      kind: "company",
       name: "NoScrubs",
       logo: "/images/noscrubs.svg",
       role: "Product designer",
@@ -121,10 +122,29 @@ export const about = {
     { text: "Part-time", look: "marker" },
     "pianist",
     { text: "🎹", look: "emoji" },
-    "cinephile",
+    {
+      text: "cinephile",
+      card: {
+        kind: "ticket",
+        label: "All-time favourite",
+        film: "Interstellar",
+        link: "More on my Letterboxd",
+        href: "https://letterboxd.com/__enigma__/",
+      },
+    },
     { text: "🍿", look: "emoji" },
     "wannabe",
-    { text: "hybrid athlete", look: "accent" },
+    {
+      text: "hybrid athlete",
+      look: "accent",
+      card: {
+        kind: "bib",
+        label: "Mid ahh pace",
+        number: "777",
+        link: "Proof on Strava",
+        href: "https://www.strava.com/athletes/193510433",
+      },
+    },
     { text: "🏃", look: "emoji" },
     "trekker",
     { text: "⛰️", look: "emoji" },

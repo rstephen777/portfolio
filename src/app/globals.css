@@ -982,42 +982,41 @@ h2 {
   position: relative;
   z-index: 1;
 }
+.piece:has(.peek:hover, .peek:focus-within) {
+  z-index: 2;
+}
 .peek {
   position: relative;
   display: inline-block;
+  line-height: 1.1;
+}
+.peek-word {
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
-  line-height: 1.1;
   cursor: help;
   text-decoration: underline dotted 0.05em;
   text-underline-offset: 0.16em;
 }
+/* The padding bridges the space to the word, so the pointer can travel to a link in the card */
 .peek-card {
   position: absolute;
-  bottom: calc(100% + 12px);
+  bottom: 100%;
   left: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
   width: max-content;
   max-width: calc(100vw - 36px);
-  padding: 14px 18px 14px 14px;
+  padding-bottom: 12px;
   color: #17171a;
-  background: linear-gradient(#fff, #f3f3f2);
-  border: 1px solid #dededc;
-  border-radius: 16px;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
   font:
     400 15px/1.35 var(--font-body),
     Georgia,
     serif;
   letter-spacing: 0;
   text-align: left;
-  pointer-events: none;
+  white-space: normal;
   visibility: hidden;
   opacity: 0;
   translate: 0 10px;
@@ -1028,31 +1027,71 @@ h2 {
     rotate 0.25s,
     visibility 0.2s;
 }
-.peek-card img {
+.peek-card.peek-below {
+  top: 100%;
+  bottom: auto;
+  padding: 12px 0 0;
+  transform-origin: 20% 0;
+}
+.peek:hover .peek-card,
+.peek:focus-within .peek-card,
+.piece-pair:hover .peek-card {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  rotate: -3deg;
+}
+.peek-card strong {
+  display: block;
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+.peek-card small {
+  font-size: 13px;
+}
+.peek-card a {
+  display: inline-block;
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+.peek-card a:focus-visible {
+  outline-color: currentColor;
+}
+
+.company {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px 14px 14px;
+  background: linear-gradient(#fff, #f3f3f2);
+  border: 1px solid #dededc;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+}
+.company img {
   flex: none;
   width: 48px;
   height: 48px;
 }
-.peek-card > span,
-.peek-card > span > * {
+.company > span,
+.company > span > * {
   display: block;
 }
-.peek-card strong {
+.company strong {
   margin-bottom: 4px;
-  font:
-    400 22px/1 var(--font-display),
-    Impact,
-    sans-serif;
+  font-size: 22px;
 }
-.peek-card small {
-  font-size: 13px;
+.company small {
   color: #6b6b70;
 }
 /* Dots joined by a line; the current stage is filled */
-.peek-timeline {
+.company-timeline {
   margin-top: 12px;
 }
-.peek-timeline > span {
+.company-timeline > span {
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -1062,10 +1101,10 @@ h2 {
   padding-left: 20px;
   white-space: nowrap;
 }
-.peek-timeline > span + span {
+.company-timeline > span + span {
   margin-top: 8px;
 }
-.peek-timeline > span::before {
+.company-timeline > span::before {
   content: "";
   position: absolute;
   top: 6px;
@@ -1076,11 +1115,11 @@ h2 {
   border-radius: 50%;
   background: #fff;
 }
-.peek-timeline > span:first-child::before {
+.company-timeline > span:first-child::before {
   border-color: #17171a;
   background: #17171a;
 }
-.peek-timeline > span:not(:last-child)::after {
+.company-timeline > span:not(:last-child)::after {
   content: "";
   position: absolute;
   top: 17px;
@@ -1089,18 +1128,97 @@ h2 {
   width: 1px;
   background: #c9c9cc;
 }
-.peek:hover .peek-card,
-.peek:focus .peek-card {
-  visibility: visible;
-  opacity: 1;
-  translate: 0 0;
-  rotate: -3deg;
+
+/* A cinema ticket: notches bitten out where the stub tears off */
+.ticket {
+  display: flex;
+  filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5));
+}
+.ticket > * {
+  --notch: 9px;
+  background: #f8ecd2;
+}
+.ticket-body {
+  display: block;
+  padding: 16px 26px 10px 18px;
+  border-radius: 8px 0 0 8px;
+  mask:
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticket-body small {
+  color: #b3261e;
+  font-style: italic;
+}
+.ticket-body strong {
+  margin: 4px 0 6px;
+  font-size: 34px;
+}
+.ticket-stub {
+  display: grid;
+  place-items: center;
+  padding: 0 11px;
+  color: #f8ecd2;
+  background: #c4342b;
+  border-left: 2px dashed #f8ecd2;
+  border-radius: 0 8px 8px 0;
+  font:
+    400 17px/1 var(--font-display),
+    Impact,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+/* A race bib, with a punched hole in each corner */
+.bib {
+  --hole: radial-gradient(circle 4px, #17171a 95%, #0000);
+  display: grid;
+  justify-items: center;
+  min-width: 212px;
+  background:
+    var(--hole) 8px 9px / 10px 10px no-repeat,
+    var(--hole) calc(100% - 8px) 9px / 10px 10px no-repeat,
+    var(--hole) 8px calc(100% - 9px) / 10px 10px no-repeat,
+    var(--hole) calc(100% - 8px) calc(100% - 9px) / 10px 10px no-repeat,
+    linear-gradient(#fc5200 0 28px, #fff 28px);
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+}
+.bib small {
+  color: #17171a;
+  font:
+    400 15px/28px var(--font-display),
+    Impact,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bib strong {
+  margin: 12px 0 6px;
+  font-size: 76px;
+  letter-spacing: 0.02em;
+}
+.bib a {
+  margin-bottom: 4px;
 }
 .piece-emoji {
   display: inline-block;
   font-size: 0.82em;
   line-height: 1;
   rotate: 9deg;
+  transition:
+    rotate 0.25s,
+    translate 0.25s;
+}
+.piece-pair:has(.peek):hover .piece-emoji {
+  rotate: -10deg;
+  translate: 0 -0.1em;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -1188,6 +1306,7 @@ h2 {
   padding: 112px 0 96px;
 }
 .about-copy {
+  overflow-x: clip;
   max-width: 1200px;
   margin: 0 auto 56px;
   padding: 0 var(--gutter);
