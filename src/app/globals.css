@@ -1309,8 +1309,21 @@ h2 {
   padding: clamp(16px, 5cqw, 28px);
 }
 .project-title {
+  text-shadow: 0 2px 10px rgb(12 6 50 / 0.45);
   font-size: clamp(1.4rem, 10cqw, 3rem); /* small enough to stay clear of the picture above */
   text-wrap: balance;
+}
+/* The arrow covers the small mark in the photo's corner. Where the card is too big or too small for
+   that, a slightly larger photo pushes the mark out of the frame. */
+@container (max-width: 250px) or (min-width: 400px) {
+  .project img {
+    height: 118%;
+    object-position: 50% 40%;
+  }
+}
+/* Coming back from a project page: the card lands below the bar, with the heading above it */
+.work .project[id] {
+  scroll-margin-top: 190px;
 }
 .project-tags {
   position: absolute;
@@ -1897,28 +1910,40 @@ h2 {
 .case {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 116px var(--gutter) 96px;
+  padding: 78px var(--gutter) 96px;
+}
+/* The floating bar on these pages: avatar, then Work > Project | name */
+.bar.crumbs {
+  justify-content: flex-start;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  gap: 14px;
+}
+.crumbs .bar-name {
+  flex: none;
+}
+.crumbs nav,
+.crumbs li:last-child {
+  min-width: 0;
 }
 .crumbs ol {
   display: flex;
-  flex-wrap: wrap;
   list-style: none;
-  color: var(--dim);
+}
+.crumbs li:last-child {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
 }
 .crumbs li + li::before {
-  content: "/";
+  content: ">" / "";
   margin: 0 10px;
+  color: var(--dim);
 }
-.crumbs a {
-  display: inline-block;
-  padding: 8px 0;
-}
-.crumbs a:hover {
+.crumbs i {
+  margin: 0 4px;
   color: var(--accent);
-}
-.crumbs [aria-current] {
-  padding: 8px 0;
-  color: var(--ink);
+  font-style: normal;
 }
 .case section {
   margin-top: 112px;
@@ -2145,43 +2170,31 @@ h2 {
   box-shadow: inset 0 0 50px rgb(0 0 0 / 0.7);
 }
 .washer-load {
-  position: absolute;
-  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display), Impact, sans-serif;
 }
-.washer-load > * {
-  --turn: 0deg;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-51%) rotate(12deg);
+.washer-load g {
+  fill: var(--accent);
+  transform-origin: 200px 200px;
 }
-.washer-load > img {
-  width: 25%;
-  border: 4px solid #0c0b10;
-  border-radius: 18px;
+.washer-load g:nth-child(2) {
+  fill: #f4f2ea;
 }
-.washer-load > svg {
-  width: 21%;
-  transform: translate(-50%, -50%) rotate(var(--turn)) translateY(-132%) rotate(-30deg);
-}
-.washer-load > :nth-child(2) {
-  --turn: 60deg;
-}
-.washer-load > :nth-child(3) {
-  --turn: 120deg;
-}
-.washer-load > :nth-child(4) {
-  --turn: 180deg;
-}
-.washer-load > :nth-child(5) {
-  --turn: 240deg;
-}
-.washer-load > :nth-child(6) {
-  --turn: 300deg;
+.washer-load g:nth-child(3) {
+  fill: #ff8a5c;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .washer-load {
-    animation: tumble 26s linear infinite;
+  .washer-load g {
+    animation: tumble 44s linear infinite;
+  }
+  .washer-load g:nth-child(2) {
+    animation-duration: 34s;
+    animation-direction: reverse;
+  }
+  .washer-load g:nth-child(3) {
+    animation-duration: 24s;
   }
 }
 @keyframes tumble {
@@ -2217,10 +2230,91 @@ h2 {
   max-width: 520px;
   margin-top: 32px;
   padding: 24px;
+  position: relative;
+  overflow: clip;
   color: #17171a;
-  background: #fff;
+  background: linear-gradient(160deg, #fffdf7 -10%, var(--wash) 75%);
   border-radius: 30px;
   font-family: system-ui, sans-serif;
+  transition: --wash 0.6s;
+}
+/* Every step has its own colour */
+@property --wash {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #d9d0ff;
+}
+.demo.is-wash {
+  --wash: #b5e0ff;
+}
+.demo.is-dry {
+  --wash: #ffdf94;
+}
+.demo.is-fold {
+  --wash: #ffd0dc;
+}
+.demo.is-deliver {
+  --wash: #bfeed0;
+}
+.demo.is-done {
+  --wash: #e2fb74;
+}
+/* Soap bubbles drifting up behind the text */
+.demo-suds b {
+  --size: 34px;
+  position: absolute;
+  right: var(--from);
+  bottom: 30%;
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fff 0 9%,
+    rgb(255 255 255 / 0.5) 12%,
+    rgb(255 255 255 / 0.12) 60%
+  );
+  border: 1.5px solid rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(74 47 224 / 0.12);
+}
+.demo-suds b:nth-child(1) {
+  --from: 5%;
+  --size: 58px;
+  translate: 0 -70px;
+}
+.demo-suds b:nth-child(2) {
+  --from: 19%;
+  --size: 26px;
+  translate: 0 -34px;
+}
+.demo-suds b:nth-child(3) {
+  --from: 11%;
+  --size: 18px;
+  translate: 0 -140px;
+}
+.demo-suds b:nth-child(4) {
+  --from: 28%;
+  --size: 40px;
+  translate: 0 4px;
+}
+.demo-suds b:nth-child(5) {
+  --from: 2%;
+  --size: 30px;
+  translate: 0 -10px;
+}
+.demo-suds b:nth-child(6) {
+  --from: 24%;
+  --size: 14px;
+  translate: 0 -78px;
+}
+.demo-suds b:nth-child(7) {
+  --from: 14%;
+  --size: 46px;
+  translate: 0 14px;
+}
+.demo-steps,
+.demo-screen {
+  position: relative;
 }
 .demo-steps {
   display: flex;
@@ -2229,7 +2323,7 @@ h2 {
 .demo-steps i {
   flex: 1;
   height: 7px;
-  background: #e4e0fb;
+  background: rgb(74 47 224 / 0.17);
   border-radius: 9px;
 }
 .demo-steps i::after {
@@ -2248,18 +2342,31 @@ h2 {
   min-height: 172px;
   padding: 28px 4px 16px;
 }
+.demo-screen > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 .demo-screen strong {
+  display: block;
   font-size: 28px;
   line-height: 1.2;
 }
+.demo-screen img {
+  flex: none;
+  width: 60px;
+  height: 60px;
+}
 .demo-screen p {
   margin-top: 8px;
-  color: #55555c;
+  color: #46464d;
   font-size: 18px;
   line-height: 1.45;
 }
 .demo-slider {
   --knob: 60px;
+  user-select: none;
+  -webkit-user-select: none;
   position: relative;
   display: grid;
   place-items: center;
@@ -2275,36 +2382,30 @@ h2 {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+/* For keyboards and screen readers; fingers and mice drag the knob */
 .demo-slider input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
-  cursor: grab;
-  touch-action: pan-y;
-}
-.demo-slider input::-webkit-slider-thumb {
-  appearance: none;
-  width: 72px;
-  height: 72px;
-}
-.demo-slider input {
-  appearance: none;
-}
-.demo-slider input:active {
-  cursor: grabbing;
+  pointer-events: none;
 }
 .demo-slider i {
   position: absolute;
-  left: calc(6px + var(--slid) * (100% - var(--knob) - 12px));
+  left: 6px;
   display: grid;
   place-items: center;
   width: var(--knob);
   height: var(--knob);
   background: #fff;
   border-radius: 50%;
-  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+.demo-slider i:active {
+  cursor: grabbing;
 }
 .demo-slider svg {
   width: 30px;
@@ -2313,25 +2414,36 @@ h2 {
   stroke-width: 2.4;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .demo-suds b {
+    animation: float-up 9s ease-in-out infinite alternate;
+  }
+  .demo-suds b:nth-child(even) {
+    animation-duration: 6.5s;
+    animation-direction: alternate-reverse;
+  }
+  .demo-suds b:nth-child(3n) {
+    animation-duration: 7.6s;
+  }
   .demo-steps i::after {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+  .demo-screen img,
   .demo-screen strong,
   .demo-screen p,
   .demo-slider span {
     animation: step-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  .demo-screen strong {
-    display: block;
   }
   .demo-screen p {
     animation-delay: 0.07s;
   }
   /* The knob glides back when let go, but sticks to the finger while it is dragged */
   .demo-slider i {
-    transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .demo-slider.is-moving:has(input:active) i {
+  .demo-slider span {
+    transition: opacity 0.25s;
+  }
+  .demo-slider.is-dragging :is(i, span) {
     transition: none;
   }
   /* The arrows light up one after the other, pointing the way */
@@ -2344,8 +2456,16 @@ h2 {
   .demo-slider path:nth-child(3) {
     animation-delay: 0.3s;
   }
-  .demo-slider.is-moving path {
+  .demo-slider.is-dragging path {
     animation: none;
+  }
+}
+@keyframes float-up {
+  from {
+    transform: translate(-5px, 10px);
+  }
+  to {
+    transform: translate(6px, -16px);
   }
 }
 @keyframes step-in {
@@ -2399,6 +2519,19 @@ h2 {
   align-items: center;
   font-size: 18px;
   line-height: 1.35;
+}
+/* Each instruction has its own colour: water, warning, heat, dryer */
+.care li:nth-child(1) svg {
+  color: #1477c9;
+}
+.care li:nth-child(2) svg {
+  color: #d92f3c;
+}
+.care li:nth-child(3) svg {
+  color: #d96a00;
+}
+.care li:nth-child(4) svg {
+  color: #178a4c;
 }
 .care p {
   padding-top: 16px;
@@ -2525,7 +2658,7 @@ h2 {
   .sorting .receipt {
     grid-column: 1 / -1;
   }
-  /* One long line, running off both edges of the screen */
+  /* Both lines run off the edges of the screen and swipe along together */
   .line {
     margin-inline: calc(var(--gutter) * -1);
     overflow-x: auto;
@@ -2533,14 +2666,11 @@ h2 {
     scrollbar-width: none;
   }
   .line ol {
-    display: flex;
-    gap: 28px;
+    grid-template-columns: repeat(4, 210px);
+    gap: 52px 28px;
     width: max-content;
     margin-top: 12px;
     padding: 24px var(--gutter) 32px;
-  }
-  .line li {
-    width: 230px;
   }
   .line li::before {
     left: -28px !important;
@@ -2548,6 +2678,17 @@ h2 {
   }
 }
 @media (max-width: 760px) {
+  .line ol {
+    /* Two screens and a peek at the third, so it is clear the line swipes */
+    grid-template-columns: repeat(4, min(37vw, 210px));
+    gap: 40px 20px;
+  }
+  .line p {
+    font-size: 15px;
+  }
+  .hung img {
+    border-radius: 14px;
+  }
   .case {
     padding: 28px var(--gutter) 72px;
   }
@@ -2564,10 +2705,6 @@ h2 {
   .washer h1 {
     font-size: 21vw;
   }
-  .washer-load > img {
-    border-width: 3px;
-    border-radius: 12px;
-  }
   .washer,
   .case-try,
   .sorting,
@@ -2578,12 +2715,27 @@ h2 {
     padding: 18px;
     border-radius: 26px;
   }
+  /* Less room: the bubbles stay low, clear of the text */
+  .demo-suds b:nth-child(1) {
+    --size: 36px;
+    translate: 0 -22px;
+  }
+  .demo-suds b:is(:nth-child(2), :nth-child(3), :nth-child(6)) {
+    display: none;
+  }
   .demo-screen {
     min-height: 136px;
     padding: 20px 2px 12px;
   }
   .demo-screen strong {
     font-size: 22px;
+  }
+  .demo-screen > div {
+    gap: 12px;
+  }
+  .demo-screen img {
+    width: 50px;
+    height: 50px;
   }
   .demo-screen p {
     margin-top: 6px;

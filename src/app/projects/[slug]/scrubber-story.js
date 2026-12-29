@@ -2,13 +2,28 @@
 import Statement from "../../statement";
 import SlideDemo from "./slide-demo";
 
-const Sock = ({ color, className }) => (
-  <svg viewBox="0 0 100 124" className={className} aria-hidden="true">
-    <path
-      d="M18 4h40v54c0 8 5 13 14 18 17 9 24 17 22 28-3 15-19 19-34 12L30 101c-9-5-12-12-12-22Z"
-      fill={color}
-    />
-    <path d="M18 4h40v14H18Zm0 21h40v6H18Z" fill="#fff" opacity="0.75" />
+// Lines of text going round in the washer, from the outer ring to the inner one
+const rings = [
+  { radius: 158, size: 36 },
+  { radius: 104, size: 42 },
+  { radius: 56, size: 30 },
+];
+const Load = ({ lines }) => (
+  <svg viewBox="0 0 400 400" className="washer-load">
+    {rings.map(({ radius, size }, i) => (
+      <g key={radius}>
+        <path
+          id={`ring-${i}`}
+          d={`M${200 - radius} 200a${radius} ${radius} 0 1 1 ${2 * radius} 0a${radius} ${radius} 0 1 1 ${-2 * radius} 0`}
+          fill="none"
+        />
+        <text fontSize={size}>
+          <textPath href={`#ring-${i}`} textLength={Math.floor(2 * Math.PI * radius) - 2}>
+            {lines[i].map((line) => `${line} •\u00a0`).join("")}
+          </textPath>
+        </text>
+      </g>
+    ))}
   </svg>
 );
 
@@ -33,7 +48,7 @@ const CareIcon = ({ icon }) => (
 );
 
 export default function ScrubberStory({ title, page }) {
-  const { lead, facts, drumNote, plot, flow, demo, care, feedback, closing } = page;
+  const { lead, facts, drumLines, drumNote, plot, flow, demo, care, feedback, closing } = page;
   const { receipt } = feedback;
 
   return (
@@ -65,14 +80,7 @@ export default function ScrubberStory({ title, page }) {
         <figure>
           <div className="washer-door" aria-hidden="true">
             <div className="washer-drum">
-              <div className="washer-load">
-                <img src="/images/scrubber/scan.webp" alt="" />
-                <Sock color="#deff38" />
-                <img src="/images/scrubber/wash.webp" alt="" />
-                <Sock color="#ff8a5c" />
-                <img src="/images/scrubber/deliver.webp" alt="" />
-                <Sock color="#8fd3ff" />
-              </div>
+              <Load lines={drumLines} />
             </div>
           </div>
           <figcaption>{drumNote}</figcaption>
@@ -85,7 +93,7 @@ export default function ScrubberStory({ title, page }) {
 
       <section className="case-flow">
         <h2 id="flow">{flow.heading}</h2>
-        {/* Two washing lines on wide screens; one long line to swipe along on smaller ones */}
+        {/* Two washing lines; smaller screens swipe along them */}
         <div className="line" role="region" aria-labelledby="flow" tabIndex={0}>
           <ol>
             {flow.screens.map(({ step, text, src, alt }) => (

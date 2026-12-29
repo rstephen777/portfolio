@@ -94,13 +94,19 @@ export const projects = [
       ["🏢", "NoScrubs"],
     ],
     headline: "A guided app for laundry pros", // what the card says, as the name alone explains little
-    image: "/images/scrubber/washing-line.svg",
+    image: "/images/scrubber/laundry-table.webp",
     page: {
       lead: "Laundry sounds easy, until it’s four bags, three washers and one phone in a wet hand.",
       facts: [
         ["Role", "End-to-end UX design"],
         ["For", "NoScrubs laundry pros, aka", "Scrubbers"], // the third part is highlighted,
         ["Cycle", "Pickup to payday"],
+      ],
+      // Going round in the drum: outer, middle and inner ring
+      drumLines: [
+        ["One last change, devs", "Okay, one more", "Fine, this is the last"],
+        ["Tap less", "Swipe less", "Think less"],
+        ["Where’s the other sock?"],
       ],
       drumNote: "No phones were washed in the making of this app.",
       plot: [
@@ -168,15 +174,36 @@ export const projects = [
         heading: "Go on, do some laundry",
         text: "One clear step at a time, from pickup to payday. Run a whole order right here, no detergent needed.",
         steps: [
-          { title: "Confirm Pickup", note: "121 Main St. Ignore the dog sign.", action: "I’m On My Way" },
           {
+            icon: "pickup",
+            title: "Confirm Pickup",
+            note: "121 Main St. Ignore the dog sign.",
+            action: "I’m On My Way",
+          },
+          {
+            icon: "wash",
             title: "Washing in progress",
             note: "Three washers. One is very loud.",
             action: "Finish Washing",
           },
-          { title: "Drying in progress", note: "Same thing, but warmer.", action: "Finish Drying" },
-          { title: "Fold and pack", note: "Fitted sheets: good luck.", action: "Finish Folding" },
-          { title: "Delivery photos", note: "Four bags, one door. Say cheese.", action: "Drop Off" },
+          {
+            icon: "dry",
+            title: "Drying in progress",
+            note: "Same thing, but warmer.",
+            action: "Finish Drying",
+          },
+          {
+            icon: "fold",
+            title: "Fold and pack",
+            note: "Fitted sheets: good luck.",
+            action: "Finish Folding",
+          },
+          {
+            icon: "deliver",
+            title: "Delivery photos",
+            note: "Four bags, one door. Say cheese.",
+            action: "Drop Off",
+          },
         ],
         end: {
           title: "Nice job! 🎉",

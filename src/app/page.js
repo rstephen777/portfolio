@@ -71,6 +71,7 @@ export default function Home() {
             <Fragment key={project.title}>
               <i className="project-mark" style={{ viewTimelineName: `--card-${i}` }} aria-hidden="true" />
               <ProjectCard
+                id={project.slug}
                 project={project}
                 style={{ "--i": i, "--above": projects.length - 1 - i, "--next": `--card-${i + 1}` }}
               />

@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Crumbs from "../../crumbs";
 import Footer from "../../footer";
-import Nav from "../../nav";
 import ProjectCard from "../../project-card";
 import SmoothScroll from "../../smooth-scroll";
 import { projects } from "../../content";
@@ -38,21 +37,9 @@ export default async function ProjectPage({ params }) {
       <div className="side-ruler" aria-hidden="true" />
       <div className="side-marker" aria-hidden="true" />
       <SmoothScroll />
-      <Nav home={false} />
+      <Crumbs title={title} slug={slug} />
 
       <main id="wassup" className="case">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/#majdoori">Work</Link>
-            </li>
-            <li aria-current="page">{title}</li>
-          </ol>
-        </nav>
-
         <Story title={title} page={page} />
 
         <section className="case-more">
