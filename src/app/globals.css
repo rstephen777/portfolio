@@ -353,8 +353,11 @@ h2 {
 .bar nav.has-active::before {
   opacity: 1;
 }
-.bar nav a:hover {
-  color: var(--accent);
+/* Only for a mouse: on touch screens a tapped link would stay in its hover colour */
+@media (hover: hover) {
+  .bar nav a:hover {
+    color: var(--ink);
+  }
 }
 
 .hero {
