@@ -2847,6 +2847,13 @@ h2 {
 .case-more .project {
   aspect-ratio: 1 / 1.05;
 }
+/* On phones a shorter card, so the title sits close under the cover's subject */
+@media (max-width: 760px) {
+  .project,
+  .case-more .project {
+    aspect-ratio: 5 / 4;
+  }
+}
 .case-more > div {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
