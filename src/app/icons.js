@@ -37,16 +37,23 @@ export const ArrowOut = () => (
   </svg>
 );
 
-// A cartoon of Reuben for the shrunken top bar. The head sways and the eyes blink.
-// The lids are the same skin tone as the picture and drop over the eyes to blink.
+// A cartoon of Reuben for the shrunken top bar. The head sways a little and the eyes blink.
+// The lids are the skin tone behind the glasses, and cover the eyes in the picture.
 export const Avatar = () => (
   <svg viewBox="0 0 700 700" className="avatar" aria-hidden="true">
     <rect width="700" height="700" fill="#deff38" />
     <g className="avatar-head">
       <image href="/images/avatar.webp" width="700" height="700" />
-      <g className="avatar-lids" fill="#d2946b" stroke="#8a5a3c" strokeWidth="7">
-        <ellipse cx="247" cy="380" rx="56" ry="33" />
-        <ellipse cx="450" cy="390" rx="56" ry="33" />
+      <g className="avatar-lids" fill="#d5a280">
+        <ellipse cx="248" cy="380" rx="63" ry="37" />
+        <ellipse cx="448" cy="391" rx="63" ry="37" />
+        <path
+          d="M199 388q50 30 100 4M399 399q50 30 100 4"
+          fill="none"
+          stroke="#3d2a22"
+          strokeWidth="9"
+          strokeLinecap="round"
+        />
       </g>
     </g>
   </svg>

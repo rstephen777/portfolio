@@ -266,25 +266,22 @@ h2 {
     opacity 0.25s,
     scale 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+/* The sway turns on the base of the neck and sits a touch low, so the neck's cut end stays out of view */
 .avatar-head {
-  transform-origin: 350px 620px;
-  animation: sway 3.6s ease-in-out infinite;
+  transform-origin: 345px 700px;
+  animation: sway 2s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: translateY(8px) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(8px) rotate(2.5deg);
+  }
 }
 .avatar-lids {
   opacity: 0;
   animation: blink 3.8s infinite;
-}
-.bar-name:hover .avatar-head {
-  animation-duration: 0.9s;
-}
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-5deg);
-  }
-  50% {
-    transform: rotate(5deg) translateY(-10px);
-  }
 }
 @keyframes blink {
   0%,
