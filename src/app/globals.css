@@ -623,7 +623,7 @@ h2 {
   display: grid;
   place-items: center;
   color: #101011;
-  background: var(--accent);
+  background: #a3b5c4; /* dusty blue: the lime belongs to the main button */
   border-radius: 50%;
 }
 .badge-ring {
@@ -1493,16 +1493,65 @@ h2 {
   background: #242428;
   border: 1px solid rgb(234 228 216 / 0.2);
   border-radius: 18px;
-  transition: border-color 0.25s;
 }
 @media (max-width: 1080px) {
   .project {
     aspect-ratio: 1 / 1.05;
   }
 }
-.project[href]:hover,
-.project:focus-visible {
-  border-color: var(--accent);
+/* Pointed at, a card lifts off the table and leans towards the mouse: it shows a thick edge on the far
+   side, a light follows the mouse, and the layers inside slide apart. tilt.js sets --x and --y. */
+.project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc(50% + 50% * var(--x, 0)) calc(50% + 50% * var(--y, 0)),
+    rgb(255 255 255 / 0.22),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+@media (hover: hover) {
+  .project:is(:hover, :focus-visible) {
+    box-shadow:
+      calc(var(--x, 0) * -3px) calc(4px - var(--y, 0) * 2px) 0 #3a3a40,
+      calc(var(--x, 0) * -6px) calc(8px - var(--y, 0) * 4px) 0 #222226,
+      calc(var(--x, 0) * -18px) calc(30px - var(--y, 0) * 10px) 44px rgb(0 0 0 / 0.65);
+  }
+  .project:hover::after {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1),
+      box-shadow 0.4s;
+  }
+  .project :is(img, .project-text, .project-tags) {
+    transition: transform 0.4s ease-out;
+  }
+  .project:is(:hover, :focus-visible) {
+    transform: perspective(900px) translateY(-6px) rotateX(calc(var(--y, 0) * -7deg)) rotateY(calc(var(--x, 0) * 8deg))
+      scale(1.02);
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+  }
+  .project:is(:hover, :focus-visible) img {
+    transform: scale(1.06) translate(calc(var(--x, 0) * -1.2%), calc(var(--y, 0) * -1.2%));
+  }
+  .project:is(:hover, :focus-visible) .project-text {
+    transform: translate(calc(var(--x, 0) * 5px), calc(var(--y, 0) * 4px));
+  }
+  .project:is(:hover, :focus-visible) .project-tags {
+    transform: translate(calc(var(--x, 0) * 8px), calc(var(--y, 0) * 5px));
+  }
+  .project[href]:active {
+    transform: perspective(900px) translateY(0) scale(0.99);
+  }
 }
 .project img {
   position: absolute;
@@ -1545,54 +1594,57 @@ h2 {
   justify-content: space-between;
   padding: clamp(10px, 3cqw, 14px);
 }
-/* Clothing tags: a pointed end with a hole for the string. The outer span holds the shadow and the tilt. */
+/* Embossed label tape: glossy plastic strips. The letters are punched up from behind, so they are lit
+   on top, shaded below, and the plastic turns white where it stretched. */
 .project-tags > span {
-  --tag: var(--accent);
-  --hole: 11px;
-  filter: drop-shadow(0 3px 4px rgb(10 4 48 / 0.45));
-  rotate: -5deg;
+  --tape: linear-gradient(#3b3b42, #1d1d21 42%, #29292e);
+  --stretch: #9b9ba4;
+  --pit: #000;
+  padding: 5px 11px 4px;
+  color: #fff;
+  background: var(--tape);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 -1px 0 rgb(0 0 0 / 0.45),
+    0 1px 1px rgb(0 0 0 / 0.4),
+    0 5px 8px rgb(0 0 0 / 0.4);
+  text-shadow:
+    0 1px 0 var(--stretch),
+    0 2px 2px var(--pit);
+  font:
+    400 clamp(12px, 4cqw, 14px) / 1.4 var(--font-tape),
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -3deg;
   transition: rotate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
+/* Red for the second strip, and for a lone one, as black would vanish on the dark covers */
+.project-tags > span + span,
+.project-tags > span:only-child {
+  --tape: linear-gradient(#cf5147, #a5322a 42%, #b83d34);
+  --stretch: #f0b3ad;
+  --pit: #4a0f0b;
+}
 .project-tags > span + span {
-  --tag: #ffd3df;
-  --hole: calc(100% - 11px);
-  rotate: 5deg;
-}
-.project-tags > span > span {
-  display: block;
-  padding: 5px 12px 5px 21px;
-  color: #17171a;
-  background: var(--tag);
-  border-radius: 5px;
-  clip-path: polygon(0 50%, 10px 0, 100% 0, 100% 100%, 10px 100%);
-  mask: radial-gradient(circle at var(--hole) 50%, #0000 3px, #000 3.6px);
-  font-size: clamp(12px, 4cqw, 14px);
-  font-weight: 600;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-.project-tags > span + span > span {
-  padding: 5px 21px 5px 12px;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
-}
-.project-tags i {
-  margin-right: 3px;
-  font-style: normal;
+  rotate: 3deg;
 }
 .project[href]:hover .project-tags > span,
 .project:focus-visible .project-tags > span {
-  rotate: 4deg;
+  rotate: 2deg;
 }
 .project[href]:hover .project-tags > span + span,
 .project:focus-visible .project-tags > span + span {
-  rotate: -4deg;
+  rotate: -2deg;
 }
 @container (max-width: 250px) {
-  .project-tags > span > span {
+  .project-tags > span {
+    padding-inline: 8px;
     font-size: 11px;
-  }
-  .project-tags i {
-    display: none;
+    letter-spacing: 0.05em;
   }
 }
 .project-arrow {

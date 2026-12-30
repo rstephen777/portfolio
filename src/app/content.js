@@ -88,11 +88,8 @@ export const projects = [
   {
     title: "Scrubber app",
     slug: "scrubber-app",
-    // Swing tags in the left and right corner of the card
-    tags: [
-      ["✏️", "UX Design"],
-      ["🏢", "NoScrubs"],
-    ],
+    // Strips of label tape in the left and right corner of the card
+    tags: ["UX Design", "NoScrubs"],
     headline: "A guided app for laundry pros", // what the card says, as the name alone explains little
     image: "/images/scrubber/laundry-table.webp",
     page: {
@@ -256,19 +253,19 @@ export const projects = [
   },
   {
     title: "Project two",
-    tags: [["🚧", "Under construction"]],
+    tags: ["Under construction"],
     headline: "Coming soon. Designers always say that.",
     image: "/images/work-2.svg",
   },
   {
     title: "Project three",
-    tags: [["📐", "Coming soon-ish"]],
+    tags: ["Coming soon-ish"],
     headline: "Still moving things 2px left.",
     image: "/images/work-3.svg",
   },
   {
     title: "Project four",
-    tags: [["🤞", "Coming soon, promise"]],
+    tags: ["Coming soon, promise"],
     headline: "Final_final_v7 is almost ready.",
     image: "/images/work-4.svg",
   },
